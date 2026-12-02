@@ -70,6 +70,14 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 16px 30p
 .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .btn{display:inline-block;background:var(--navy);color:var(--cream);text-decoration:none;font-weight:600;font-size:14px;padding:10px 16px;border-radius:999px;margin-top:10px}
 .sec td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:12.5px;color:var(--muted);margin:4px 0 6px}
+.chip{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.chip.b{color:#1F5F3A;background:#E3F1E8}.chip.t{color:#9A3412;background:#FCE9DF}.chip.w{color:#0E1B3D;background:#E6EAF4}.chip.p{color:#6B5A1F;background:#F3ECD6}
+.dine .meal{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}
+.dine .meal:first-of-type{border-top:0}
+.dine .meal small{flex:0 0 84px;font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--brown);font-weight:700;padding-top:2px}
+.dine .meal div{flex:1;min-width:0}.dine .meal b{display:block;color:var(--navy);font-size:14.5px}.dine .meal span{display:block;font-size:12.5px;color:var(--muted)}
+.dine .meal .chip{margin-top:2px}
 </style>
 </head>
 <body>
@@ -174,18 +182,17 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 16px 30p
 </section>
 
 <section data-tab="Dining">
-<h2>Dining</h2>
-<p class="sub">Arrive 10–15 minutes early. Cancel at least 2 hours ahead to avoid a $10-per-person fee.</p>
-<div class="card"><table>
-<tr><th>Day</th><th>Where</th><th></th></tr>
-<tr><td>Wed 1/27</td><td>Sebastian's Bistro, Caribbean Beach · dinner 4:55 PM</td><td class="ok">Booked</td></tr>
-<tr><td>Thu 1/28</td><td>The Beak and Barrel, Magic Kingdom · lunch 12:20 PM</td><td class="ok">Booked</td></tr>
-<tr><td>Fri 1/29</td><td>Riviera Resort breakfast · Primo Piatto or Le Petit Café</td><td class="ok">Walk-up</td></tr>
-<tr><td>Fri 1/29</td><td>Quick-service dinner at Hollywood Studios</td><td class="ok">Walk-up</td></tr>
-<tr><td>Sat 1/30</td><td>Dinner around World Showcase at EPCOT</td><td class="ok">Walk-up</td></tr>
-<tr><td>Sun 1/31</td><td>Topolino's Terrace, Riviera · breakfast, two tables: 7:55 &amp; 8:10 AM</td><td class="ok">Booked</td></tr>
-<tr><td>Sun 1/31</td><td>Raglan Road, Disney Springs · dinner 5:00 PM</td><td class="ok">Booked</td></tr>
-</table></div>
+<h2>Daily Dining</h2>
+<p class="sub">Every meal, every day. Arrive 10–15 minutes early for reservations; cancel at least 2 hours ahead to avoid a $10-per-person fee.</p>
+<div class="key"><i class="chip b">Booked</i> reserved <i class="chip t">To book</i> still to reserve <i class="chip w">Walk-up</i> no reservation <i class="chip p">Plan</i> loose idea</div>
+<div class="card dine"><h3>Wed · Jan 27 · Arrival</h3><div class="meal"><small>Breakfast</small><div><b>Travel day</b></div><i class="chip p">Plan</i></div><div class="meal"><small>Lunch</small><div><b>On the way in</b></div><i class="chip p">Plan</i></div><div class="meal"><small>Dinner</small><div><b>Sebastian's Bistro</b><span>Caribbean Beach · 4:55 PM</span></div><i class="chip b">Booked</i></div></div>
+<div class="card dine"><h3>Thu · Jan 28 · Magic Kingdom</h3><div class="meal"><small>Breakfast</small><div><b>Centertown Market</b><span>Resort · grab and go before early entry</span></div><i class="chip p">Plan</i></div><div class="meal"><small>Lunch</small><div><b>The Beak and Barrel</b><span>Adventureland · 12:20 PM</span></div><i class="chip b">Booked</i></div><div class="meal"><small>Dinner</small><div><b>Quick service in the park</b><span>Before 8 PM fireworks</span></div><i class="chip p">Plan</i></div></div>
+<div class="card dine"><h3>Fri · Jan 29 · Hollywood Studios</h3><div class="meal"><small>Breakfast</small><div><b>Primo Piatto or Le Petit Café</b><span>Riviera Resort · walk over</span></div><i class="chip w">Walk-up</i></div><div class="meal"><small>Lunch</small><div><b>In the park on arrival</b><span>Around noon</span></div><i class="chip p">Plan</i></div><div class="meal"><small>Dinner</small><div><b>Quick service with our friends</b><span>Hollywood Studios</span></div><i class="chip w">Walk-up</i></div></div>
+<div class="card dine"><h3>Sat · Jan 30 · EPCOT</h3><div class="meal"><small>Breakfast</small><div><b>Centertown Market</b><span>Resort · early start</span></div><i class="chip p">Plan</i></div><div class="meal"><small>Lunch</small><div><b>Festival of the Arts food studios</b><span>World Showcase</span></div><i class="chip p">Plan</i></div><div class="meal"><small>Dinner</small><div><b>Eat around World Showcase</b><span>EPCOT · with our friends</span></div><i class="chip w">Walk-up</i></div></div>
+<div class="card dine"><h3>Sun · Jan 31 · Rest day</h3><div class="meal"><small>Breakfast</small><div><b>Topolino's Terrace</b><span>Riviera · two tables, 7:55 &amp; 8:10</span></div><i class="chip b">Booked</i></div><div class="meal"><small>Lunch</small><div><b>Old Port Royale or Spyglass Grill</b><span>Resort</span></div><i class="chip p">Plan</i></div><div class="meal"><small>Dinner</small><div><b>Raglan Road Irish Pub</b><span>Disney Springs · 5:00 PM</span></div><i class="chip b">Booked</i></div></div>
+<div class="card dine"><h3>Mon · Feb 1 · Animal Kingdom</h3><div class="meal"><small>Breakfast</small><div><b>Centertown Market</b><span>Resort · park opens 8 AM</span></div><i class="chip p">Plan</i></div><div class="meal"><small>Lunch</small><div><b>Pandora or Harambe</b><span>Animal Kingdom</span></div><i class="chip t">To book</i></div><div class="meal"><small>Dinner</small><div><b>Easy dinner at the resort</b><span>Park closes 6 PM</span></div><i class="chip p">Plan</i></div></div>
+<div class="card dine"><h3>Tue · Feb 2 · EPCOT → Magic Kingdom</h3><div class="meal"><small>Breakfast</small><div><b>Centertown Market</b><span>Resort</span></div><i class="chip p">Plan</i></div><div class="meal"><small>Lunch</small><div><b>World Showcase</b><span>EPCOT</span></div><i class="chip p">Plan</i></div><div class="meal"><small>Dinner</small><div><b>Magic Kingdom dinner</b><span>Before 8 PM fireworks</span></div><i class="chip t">To book</i></div></div>
+<div class="card dine"><h3>Wed · Feb 3 · Departure</h3><div class="meal"><small>Breakfast</small><div><b>At the resort</b><span>Check out by 11 AM</span></div><i class="chip p">Plan</i></div><div class="meal"><small>Lunch</small><div><b>Airport</b></div><i class="chip p">Plan</i></div><div class="meal"><small>Dinner</small><div><b>Home</b></div><i class="chip p">Plan</i></div></div>
 </section>
 
 <section data-tab="Resort">
