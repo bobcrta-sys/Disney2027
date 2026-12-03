@@ -542,7 +542,7 @@ document.querySelectorAll('.groc input').forEach(function(b,i){b.checked=!!s[i];
         if(d&&d.date===cfg.date){row+='Crowd level <b class="lvl l'+Math.round(d.crowd_level)+'">'+d.crowd_level+'/10</b> <span class="pkmuted">(range '+d.level_low+'–'+d.level_high+')</span>'}
         else row+='<span class="pkmuted">Crowd forecast from '+addDays(cfg.date,-29)+'</span>';
         var mp=l&&l.date===cfg.date&&(l.prices||[]).filter(function(x){return x.product==='multi_pass'})[0];
-        row+='<br>'+(mp?'Multi Pass $'+mp.price+' per person':'<span class="pkmuted">Multi Pass price from '+addDays(cfg.date,-29)+'</span>');
+        row+='<br>'+(mp?'Multi Pass $'+mp.price+' per person':'<span class="pkmuted">'+((new Date(cfg.date+'T12:00:00')-new Date(ymd(now())+'T12:00:00'))/864e5<=29?'Multi Pass price not posted yet':'Multi Pass price from '+addDays(cfg.date,-29))+'</span>');
         out.push(row+'</span></div>');
       });
     });
@@ -728,7 +728,7 @@ document.querySelectorAll('.groc input').forEach(function(b,i){b.checked=!!s[i];
     Promise.all([load(),date===today?loadAlerts():Promise.resolve([])]).then(function(r){
       var w=r[0],al=r[1],d=w.days[date];el.hidden=false;
       if(!d||d.hi==null&&d.lo==null){var from=new Date(date+'T12:00:00');from.setDate(from.getDate()-15);
-        el.innerHTML='<div class="wxrow">'+icon('sun')+'<div><b>Weather</b><span>Forecast from about '+nice(from.toLocaleDateString('en-CA'))+'. Late January in Orlando is usually around 72° by day and 50° at night.</span></div></div>';return}
+        el.innerHTML='<div class="wxrow">'+icon('sun')+'<div><b>Weather</b><span>Forecast from about '+nice(from.toLocaleDateString('en-CA'))+'.'+(demo?'':' Late January in Orlando is usually around 72° by day and 50° at night.')+'</span></div></div>';return}
       var html=al.map(function(a){return '<div class="pkalert">⚠ '+esc(a.event||a.headline)+(a.ends||a.expires?' until '+new Date(a.ends||a.expires).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:TZ}):'')+'</div>'}).join('');
       html+='<div class="wxrow">'+icon(d.k||'sun')+'<div><b>'+esc(d.text||'Forecast')+(d.hi!=null?' · '+d.hi+'°':'')+(d.lo!=null?' / '+d.lo+'°':'')+'</b><span>'+(d.pp!=null?d.pp+'% chance of rain':'')+(d.lo!=null&&d.lo<55?' · bring a layer for the morning':'')+'</span></div>';
       if(date===today&&w.now)html+='<div class="wxnow"><small>Now</small><b>'+Math.round(w.now.temp)+'°</b>'+(w.now.feels!=null?'<span>feels '+Math.round(w.now.feels)+'°</span>':'')+'</div>';
@@ -748,7 +748,7 @@ document.querySelectorAll('.groc input').forEach(function(b,i){b.checked=!!s[i];
       var any=false,cells=trip.map(function(date,i){var d=w.days[date],ok=d&&(d.hi!=null||d.lo!=null);if(ok)any=true;
         return '<button type="button" class="cc wxc" data-tab="Day '+(i+1)+'"><small>'+DOW[i]+'</small><b>'+DN[i]+'</b>'+(ok?icon(d.k||'sun')+'<span>'+(d.hi!=null?d.hi+'°':'')+(d.lo!=null?'<em>'+d.lo+'°</em>':'')+'</span><i>'+(d.pp!=null?d.pp+'% rain':'')+'</i>':'<span>—</span>')+'</button>'});
       var from=new Date(trip[0]+'T12:00:00');from.setDate(from.getDate()-15);
-      el.innerHTML='<h3>Weather</h3><div class="ccgrid">'+cells.join('')+'</div><p class="hnote">'+(any?'High and low for each day, plus the chance of rain. Tap a day for the details.':'Forecasts start showing about '+nice(from.toLocaleDateString('en-CA'))+'. Late January in Orlando is usually around 72° by day and 50° at night.')+'</p><a class="pkcredit" href="'+w.src[1]+'" target="_blank" rel="noopener">Weather from '+w.src[0]+' ↗</a>';
+      el.innerHTML='<h3>Weather</h3><div class="ccgrid">'+cells.join('')+'</div><p class="hnote">'+(any?'High and low for each day, plus the chance of rain. Tap a day for the details.':'Forecasts start showing about '+nice(from.toLocaleDateString('en-CA'))+'.'+(demo?'':' Late January in Orlando is usually around 72° by day and 50° at night.'))+'</p><a class="pkcredit" href="'+w.src[1]+'" target="_blank" rel="noopener">Weather from '+w.src[0]+' ↗</a>';
       el.hidden=false;
       [].forEach.call(el.querySelectorAll('.cc'),function(b){b.onclick=function(){var x=document.querySelector('#tabs [data-tab="'+b.dataset.tab+'"]');if(x)x.click()}});
     }).catch(function(){el.hidden=true});
