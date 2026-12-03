@@ -87,6 +87,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 16px 30p
 @media (max-width:720px){
   nav#tabs{display:none}
   body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+  html,body{overscroll-behavior-y:none}#bnav{transform:translate3d(0,0,0);-webkit-transform:translate3d(0,0,0);will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}#bnav::after{content:"";position:absolute;left:0;right:0;top:100%;height:120px;background:var(--navy)}
   #bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;top:auto;left:0;right:0;bottom:0;gap:0;overflow:visible;border:0;z-index:20;background:var(--navy);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px rgba(0,0,0,.18)}
   #bnav button{background:none;border:0;color:#C9CEDC;font:600 11px Inter,sans-serif;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;cursor:pointer}
   #bnav button .i{font-size:20px;line-height:1}
