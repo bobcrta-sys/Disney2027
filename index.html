@@ -147,6 +147,7 @@ details.fold[open]>summary::after{transform:rotate(-135deg)}
 .wxi{width:34px;height:34px;flex:0 0 34px;fill:none;stroke:#C9A227;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .wxnow{text-align:center;border-left:1px solid var(--line);padding-left:12px}.wxnow small{display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--brown);font-weight:700}.wxnow b{font-family:Cinzel,Georgia,serif;font-size:22px}.wxnow span{font-size:11px}
 .wxhours{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-top:8px;border-top:1px solid var(--line);padding-top:8px;text-align:center}.wxhours small{display:block;font-size:10.5px;color:var(--muted)}.wxhours b{display:block;font-size:13px;color:var(--navy)}.wxhours i{font-style:normal;font-size:10.5px;color:#2B6CB0}
+.wxcal[hidden]{display:none}.wxc .wxi{width:18px;height:18px;flex:0 0 auto;margin:2px 0}.wxc span{font-size:12px;font-weight:700}.wxc span em{font-style:normal;font-weight:500;color:var(--muted);margin-left:2px}.wxc i{font-style:normal;font-size:9.5px;color:#2F6FA6;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -737,6 +738,21 @@ document.querySelectorAll('.groc input').forEach(function(b,i){b.checked=!!s[i];
       el.innerHTML=html+'<a class="pkcredit" href="'+w.src[1]+'" target="_blank" rel="noopener">Weather from '+w.src[0]+' ↗</a>';
     }).catch(function(){el.hidden=true});
   }
+  function strip(){
+    var sec=document.querySelector('main section[data-tab="Overview"]:not([hidden])');if(!sec)return;
+    var el=sec.querySelector('.wxcal');
+    if(!el){el=document.createElement('div');el.className='card wxcal';el.hidden=true;var a=sec.querySelector('.crowdcal')||sec.querySelector('.facts');a.parentNode.insertBefore(el,a.nextSibling)}
+    var DOW=['Wed','Thu','Fri','Sat','Sun','Mon','Tue','Wed'],DN=['27','28','29','30','31','1','2','3'];
+    load().then(function(w){
+      var any=false,cells=trip.map(function(date,i){var d=w.days[date],ok=d&&(d.hi!=null||d.lo!=null);if(ok)any=true;
+        return '<button type="button" class="cc wxc" data-tab="Day '+(i+1)+'"><small>'+DOW[i]+'</small><b>'+DN[i]+'</b>'+(ok?icon(d.k||'sun')+'<span>'+(d.hi!=null?d.hi+'°':'')+(d.lo!=null?'<em>'+d.lo+'°</em>':'')+'</span><i>'+(d.pp!=null?d.pp+'% rain':'')+'</i>':'<span>—</span>')+'</button>'});
+      var from=new Date(trip[0]+'T12:00:00');from.setDate(from.getDate()-15);
+      el.innerHTML='<h3>Weather</h3><div class="ccgrid">'+cells.join('')+'</div><p class="hnote">'+(any?'High and low for each day, plus the chance of rain. Tap a day for the details.':'Forecasts start showing about '+nice(from.toLocaleDateString('en-CA'))+'. Late January in Orlando is usually around 72° by day and 50° at night.')+'</p><a class="pkcredit" href="'+w.src[1]+'" target="_blank" rel="noopener">Weather from '+w.src[0]+' ↗</a>';
+      el.hidden=false;
+      [].forEach.call(el.querySelectorAll('.cc'),function(b){b.onclick=function(){var x=document.querySelector('#tabs [data-tab="'+b.dataset.tab+'"]');if(x)x.click()}});
+    }).catch(function(){el.hidden=true});
+  }
+  var render0=render;render=function(){render0();strip()};
   document.addEventListener('click',function(e){if(e.target.closest('#tabs button,#bnav button,#dstrip button,#more button,.day,.today button,.cc'))setTimeout(render,60)});
   var last='';document.addEventListener('touchend',function(e){if(e.target.closest('select,input,label'))return;setTimeout(function(){var v=document.querySelector('main section:not([hidden])');if(v&&v.dataset.tab!==last){last=v.dataset.tab;render()}},150)},{passive:true});
   render();setInterval(function(){if(!document.hidden)render()},10*60000);
