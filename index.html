@@ -701,6 +701,7 @@ document.querySelectorAll('.groc input').forEach(function(b,i){b.checked=!!s[i];
   function ymd(d){return d.toLocaleDateString('en-CA',{timeZone:TZ})}
   var trip=['2027-01-27','2027-01-28','2027-01-29','2027-01-30','2027-01-31','2027-02-01','2027-02-02','2027-02-03'];
   if(demo){var b=new Date(ymd(new Date())+'T12:00:00');b.setDate(b.getDate()+9);trip=trip.map(function(_,i){var d=new Date(b);d.setDate(d.getDate()+i);return d.toLocaleDateString('en-CA')})}
+  if(/[?&]wxtoday/.test(location.search)){var t0=new Date(ymd(new Date())+'T12:00:00');t0.setDate(t0.getDate()-1);trip=trip.map(function(_,i){var d=new Date(t0);d.setDate(d.getDate()+i);return d.toLocaleDateString('en-CA')})}
   var W=null,at=0,alerts=[],alAt=0;
   function j(u){return fetch(u,{headers:{'Accept':'application/geo+json, application/json'}}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(x){if(x&&x.error)throw x.reason;return x})}
   function fromOM(o){var d={};o.daily.time.forEach(function(t,i){var c=o.daily.weather_code[i];d[t]={text:CODES[c]||'Forecast',k:c<=1?'sun':c<=3||c==45||c==48?'cloud':c>=95?'storm':'rain',hi:Math.round(o.daily.temperature_2m_max[i]),lo:Math.round(o.daily.temperature_2m_min[i]),pp:o.daily.precipitation_probability_max[i]}});
