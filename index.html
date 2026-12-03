@@ -575,7 +575,7 @@ document.querySelectorAll('.groc input').forEach(function(b,i){b.checked=!!s[i];
   function pricesBox(sec){
     var b=box(sec,'prices','Real Multi Pass prices for our dates');
     var order=['Day 2','Day 3','Day 4','Day 7'],rows=[],last=null;
-    Promise.all(order.map(function(d){var cfg=DAYS[d];return Promise.all(cfg.parks.slice(0,1).map(function(p){return get('/parks/'+p[0]+'/lightning-lane?date='+cfg.date,3600000).then(function(l){last=l;
+    Promise.all(order.map(function(d){var cfg=DAYS[d];return Promise.all(cfg.parks.slice(0,1).map(function(p){return get('/parks/'+p[0]+'/lightning-lane?date='+cfg.date,3600000).catch(function(){return {}}).then(function(l){last=l.attribution?l:last;
       var mp=l.date===cfg.date&&(l.prices||[]).filter(function(x){return x.product==='multi_pass'})[0];
       rows.push([cfg.date,'<div class="pkrow"><span>'+new Date(cfg.date+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' · '+p[1]+'</span><b>'+(mp?'$'+mp.price+' pp':'<span class="pkmuted">from '+addDays(cfg.date,-29)+'</span>')+'</b></div>'])})}))}))
     .then(function(){rows.sort();b.querySelector('.pkb').innerHTML=rows.map(function(r){return r[1]}).join('')+'<p class="hnote">Per person, plus tax. Animal Kingdom: Single Pass only. Single Pass prices appear live on the day.</p>'+credit(last)}).catch(function(){fail(b)});
