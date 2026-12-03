@@ -492,7 +492,7 @@ document.querySelectorAll('.groc input').forEach(function(b,i){b.checked=!!s[i];
 (function(){
   var API='https://api.parkypass.com/v1', TZ='America/New_York';
   var q=location.search;
-  var demo=/[?&]parkydemo/.test(q);
+  var demo=/[?&]parkydemo/.test(q);var demoStart=((q.match(/[?&]parkydemo=(\d{4}-\d{2}-\d{2})/)||[])[1]);
   var nowQ=(q.match(/[?&]now=([^&]+)/)||[])[1];
   function now(){return nowQ?new Date(decodeURIComponent(nowQ)):new Date()}
   var DAYS={
@@ -504,12 +504,12 @@ document.querySelectorAll('.groc input').forEach(function(b,i){b.checked=!!s[i];
   };
   // Demo: shift the trip so the first park day (Thu, Jan 28) lands 10 days from today
   if(demo){
-    var base=new Date(new Date().toLocaleDateString('en-CA',{timeZone:TZ})+'T12:00:00');base.setDate(base.getDate()+10);
+    var base=demoStart?new Date(demoStart+'T12:00:00'):new Date(new Date().toLocaleDateString('en-CA',{timeZone:TZ})+'T12:00:00');base.setDate(base.getDate()+(demoStart?1:10));
     var t0=new Date('2027-01-28T12:00:00');
     Object.keys(DAYS).forEach(function(k){var d=new Date(DAYS[k].date+'T12:00:00');var n=new Date(base);n.setDate(n.getDate()+Math.round((d-t0)/864e5));DAYS[k].real=DAYS[k].date;DAYS[k].date=n.toLocaleDateString('en-CA')});
     var bar=document.createElement('div');bar.className='pkdemo';
     var f=function(x){return new Date(x+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})};
-    bar.innerHTML='<b>Demo mode</b> · crowds and prices shown for '+f(DAYS['Day 2'].date)+' – '+f(DAYS['Day 7'].date)+' (as if the trip started 10 days from today). Live waits and shows are today’s. <a href="'+location.pathname+location.hash+'">Exit demo</a>';
+    bar.innerHTML='<b>Demo mode</b> · crowds and prices shown for '+f(DAYS['Day 2'].date)+' – '+f(DAYS['Day 7'].date)+' ('+(demoStart?'as if the trip started '+f(demoStart):'as if the trip started 10 days from today')+'). Live waits and shows are today’s. <a href="'+location.pathname+location.hash+'">Exit demo</a>';
     document.body.insertBefore(bar,document.body.firstChild);
   }
   var cache={};
@@ -658,6 +658,7 @@ document.querySelectorAll('.groc input').forEach(function(b,i){b.checked=!!s[i];
     if(!el){el=document.createElement('div');el.className='card crowdcal';
       var anchor=sec.querySelector('.facts');anchor.parentNode.insertBefore(el,anchor.nextSibling);}
     var trip=[['Wed','27',null],['Thu','28','Day 2'],['Fri','29','Day 3'],['Sat','30','Day 4'],['Sun','31',null],['Mon','1','Day 6'],['Tue','2','Day 7'],['Wed','3',null]];
+    if(demo){trip.forEach(function(t,i){var d=new Date(DAYS['Day 2'].date+'T12:00:00');d.setDate(d.getDate()+i-1);t[0]=d.toLocaleDateString('en-US',{weekday:'short'});t[1]=String(d.getDate())})}
     var last=null;
     Promise.all(trip.map(function(t){
       if(!t[2])return Promise.resolve({rest:true});
@@ -694,7 +695,7 @@ document.querySelectorAll('.groc input').forEach(function(b,i){b.checked=!!s[i];
 <script>
 /* Weather for each trip day. Open-Meteo first (16 days ahead); National Weather Service as backup (7 days) plus NWS alerts. */
 (function(){
-  var TZ='America/New_York',demo=/[?&]parkydemo/.test(location.search),LAT=28.385,LON=-81.564;
+  var TZ='America/New_York',demo=/[?&]parkydemo/.test(location.search),demoStart=((location.search.match(/[?&]parkydemo=(\d{4}-\d{2}-\d{2})/)||[])[1]),LAT=28.385,LON=-81.564;
   var OM='https://api.open-meteo.com/v1/forecast?latitude='+LAT+'&longitude='+LON+'&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&current=temperature_2m,apparent_temperature&hourly=temperature_2m,precipitation_probability&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=16';
   var CODES={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Cloudy',45:'Fog',48:'Fog',51:'Light drizzle',53:'Drizzle',55:'Drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Light snow',73:'Snow',75:'Snow',80:'Showers',81:'Showers',82:'Heavy showers',95:'Thunderstorms',96:'Thunderstorms',99:'Thunderstorms'};
   function kind(t){t=(t||'').toLowerCase();return /thunder/.test(t)?'storm':/rain|shower|drizzle/.test(t)?'rain':/cloud|overcast|fog/.test(t)&&!/mostly sunny|mostly clear/.test(t)?'cloud':'sun'}
@@ -702,7 +703,7 @@ document.querySelectorAll('.groc input').forEach(function(b,i){b.checked=!!s[i];
     var p={sun:sun,cloud:cloud,rain:cloud+'<path d="M9 20l-1 2M13 20l-1 2M17 20l-1 2"/>',storm:cloud+'<path d="M12 18l-2 3h3l-2 3"/>'}[k];return '<svg class="wxi" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'}
   function ymd(d){return d.toLocaleDateString('en-CA',{timeZone:TZ})}
   var trip=['2027-01-27','2027-01-28','2027-01-29','2027-01-30','2027-01-31','2027-02-01','2027-02-02','2027-02-03'];
-  if(demo){var b=new Date(ymd(new Date())+'T12:00:00');b.setDate(b.getDate()+9);trip=trip.map(function(_,i){var d=new Date(b);d.setDate(d.getDate()+i);return d.toLocaleDateString('en-CA')})}
+  if(demo){var b=demoStart?new Date(demoStart+'T12:00:00'):new Date(ymd(new Date())+'T12:00:00');if(!demoStart)b.setDate(b.getDate()+9);trip=trip.map(function(_,i){var d=new Date(b);d.setDate(d.getDate()+i);return d.toLocaleDateString('en-CA')})}
   if(/[?&]wxtoday/.test(location.search)){var t0=new Date(ymd(new Date())+'T12:00:00');t0.setDate(t0.getDate()-1);trip=trip.map(function(_,i){var d=new Date(t0);d.setDate(d.getDate()+i);return d.toLocaleDateString('en-CA')})}
   var W=null,at=0,alerts=[],alAt=0;
   function j(u){return fetch(u,{headers:{'Accept':'application/geo+json, application/json'}}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(x){if(x&&x.error)throw x.reason;return x})}
@@ -742,7 +743,7 @@ document.querySelectorAll('.groc input').forEach(function(b,i){b.checked=!!s[i];
     var sec=document.querySelector('main section[data-tab="Overview"]:not([hidden])');if(!sec)return;
     var el=sec.querySelector('.wxcal');
     if(!el){el=document.createElement('div');el.className='card wxcal';el.hidden=true;var a=sec.querySelector('.crowdcal')||sec.querySelector('.facts');a.parentNode.insertBefore(el,a.nextSibling)}
-    var DOW=['Wed','Thu','Fri','Sat','Sun','Mon','Tue','Wed'],DN=['27','28','29','30','31','1','2','3'];
+    var DOW=trip.map(function(t){return new Date(t+'T12:00:00').toLocaleDateString('en-US',{weekday:'short'})}),DN=trip.map(function(t){return String(+t.slice(8))});
     load().then(function(w){
       var any=false,cells=trip.map(function(date,i){var d=w.days[date],ok=d&&(d.hi!=null||d.lo!=null);if(ok)any=true;
         return '<button type="button" class="cc wxc" data-tab="Day '+(i+1)+'"><small>'+DOW[i]+'</small><b>'+DN[i]+'</b>'+(ok?icon(d.k||'sun')+'<span>'+(d.hi!=null?d.hi+'°':'')+(d.lo!=null?'<em>'+d.lo+'°</em>':'')+'</span><i>'+(d.pp!=null?d.pp+'% rain':'')+'</i>':'<span>—</span>')+'</button>'});
