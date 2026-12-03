@@ -82,6 +82,23 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 16px 30p
 .hh{flex:0 0 72px;font-weight:700;color:var(--navy)}.hnote{font-size:12px;color:var(--muted);margin:8px 0 0}
 .groc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gcol h4{margin:4px 0;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--brown)}
 .gcol label{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;padding:3px 0}.gcol input{margin-top:3px;accent-color:#C9A227}
+
+#bnav,#dstrip,#more{display:none}
+@media (max-width:720px){
+  nav#tabs{display:none}
+  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+  #bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;top:auto;left:0;right:0;bottom:0;gap:0;overflow:visible;border:0;z-index:20;background:var(--navy);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px rgba(0,0,0,.18)}
+  #bnav button{background:none;border:0;color:#C9CEDC;font:600 11px Inter,sans-serif;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;cursor:pointer}
+  #bnav button .i{font-size:20px;line-height:1}
+  #bnav button[aria-current=true]{color:#E6C65C}
+  #dstrip.on{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;position:sticky;top:0;z-index:6;background:var(--cream);border-bottom:1px solid var(--line);padding:8px 8px}
+  #dstrip button{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:10px;padding:5px 0;font:600 11px/1.15 Inter,sans-serif;cursor:pointer}
+  #dstrip button b{display:block;font-size:15px}
+  #dstrip button[aria-current=true]{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+  #more.on{display:block;position:fixed;left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:21;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.25);padding:6px}
+  #more button{display:flex;width:100%;align-items:center;gap:12px;background:none;border:0;border-radius:10px;padding:12px 14px;font:600 16px Inter,sans-serif;color:var(--navy);text-align:left;cursor:pointer}
+  #more button[aria-current=true]{background:#F3ECD6}
+}
 </style>
 </head>
 <body>
@@ -94,6 +111,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 16px 30p
 </header>
 <div class="bar"></div>
 <nav role="tablist" id="tabs"></nav>
+<div id="dstrip" aria-label="Trip days"></div>
 <main id="main">
 
 <section data-tab="Overview">
@@ -271,6 +289,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 16px 30p
 </section>
 
 </main>
+<div id="more" role="menu"></div>
+<nav id="bnav" aria-label="Sections"></nav>
 <footer>Updated Dec 2, 2026</footer>
 <script>
 (function(){
@@ -281,7 +301,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 16px 30p
     sections.forEach(function(s){s.hidden=s.dataset.tab!==name});
     [].forEach.call(tabs.children,function(b){b.setAttribute('aria-selected',b.dataset.tab===name)});
     var b=tabs.querySelector('[data-tab="'+name+'"]'); if(b&&b.scrollIntoView) b.scrollIntoView({inline:'center',block:'nearest'});
-    if(scroll) window.scrollTo({top:document.querySelector('nav').offsetTop,behavior:'smooth'});
+    if(scroll) window.scrollTo({top:Math.max(0,(document.getElementById('tabs').offsetParent?document.getElementById('tabs').offsetTop:document.querySelector('main').offsetTop-8)),behavior:'smooth'});
+    if(window.mobUpd) window.mobUpd(name);
     if(scroll){try{history.replaceState(null,'','#'+encodeURIComponent(name))}catch(e){}}
   }
   sections.forEach(function(s){
@@ -315,6 +336,37 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 16px 30p
 <script>
 (function(){var k='dz27-groc';var s={};try{s=JSON.parse(localStorage.getItem(k)||'{}')}catch(e){}
 document.querySelectorAll('.groc input').forEach(function(b,i){b.checked=!!s[i];b.addEventListener('change',function(){s[i]=b.checked;try{localStorage.setItem(k,JSON.stringify(s))}catch(e){}})});})();
+</script>
+<script>
+(function(){
+  var bnav=document.getElementById('bnav'),strip=document.getElementById('dstrip'),more=document.getElementById('more');
+  var tabsBtn=function(n){return document.querySelector('#tabs [data-tab="'+n+'"]')};
+  var go=function(n){var b=tabsBtn(n); if(b) b.click(); more.classList.remove('on')};
+  var items=[['Home','🏠','Overview'],['Days','📅','DAYS'],['Dining','🍽️','Dining'],['Lanes','⚡','Lightning Lanes'],['More','☰','MORE']];
+  var moreItems=[['To Do','✅'],['Heights','📏'],['Resort','🏨']];
+  var lastDay='Day 1';
+  var start=new Date(2027,0,27),now=new Date(),idx=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-start)/864e5);
+  if(idx>=0&&idx<8) lastDay='Day '+(idx+1);
+  items.forEach(function(it){var b=document.createElement('button');b.type='button';b.dataset.k=it[2];
+    b.innerHTML='<span class="i">'+it[1]+'</span>'+it[0];
+    b.onclick=function(){ if(it[2]==='DAYS') go(lastDay); else if(it[2]==='MORE') more.classList.toggle('on'); else go(it[2]); };
+    bnav.appendChild(b);});
+  moreItems.forEach(function(it){var b=document.createElement('button');b.type='button';b.dataset.k=it[0];
+    b.innerHTML='<span>'+it[1]+'</span>'+it[0];b.onclick=function(){go(it[0])};more.appendChild(b);});
+  var dn=['Wed','Thu','Fri','Sat','Sun','Mon','Tue','Wed'],dd=[27,28,29,30,31,1,2,3];
+  for(var i=0;i<8;i++){(function(i){var b=document.createElement('button');b.type='button';b.dataset.k='Day '+(i+1);
+    b.innerHTML=dn[i]+'<b>'+dd[i]+'</b>';b.onclick=function(){go('Day '+(i+1))};strip.appendChild(b);})(i)}
+  document.addEventListener('click',function(e){if(more.classList.contains('on')&&!more.contains(e.target)&&!bnav.contains(e.target))more.classList.remove('on')});
+  window.mobUpd=function(name){
+    var isDay=/^Day \d$/.test(name); if(isDay) lastDay=name;
+    strip.classList.toggle('on',isDay);
+    var inMore=moreItems.some(function(m){return m[0]===name});
+    [].forEach.call(bnav.children,function(b){var k=b.dataset.k;b.setAttribute('aria-current',k===name||(k==='DAYS'&&isDay)||(k==='MORE'&&inMore))});
+    [].forEach.call(strip.children,function(b){b.setAttribute('aria-current',b.dataset.k===name)});
+    [].forEach.call(more.children,function(b){b.setAttribute('aria-current',b.dataset.k===name)});
+  };
+  var cur=document.querySelector('#tabs [aria-selected=true]'); if(cur) window.mobUpd(cur.dataset.tab);
+})();
 </script>
 <script data-goatcounter="https://disney2027.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
