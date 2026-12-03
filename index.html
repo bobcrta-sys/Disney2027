@@ -613,9 +613,9 @@ document.querySelectorAll('.groc input').forEach(function(b,i){b.checked=!!s[i];
     [].forEach.call(document.querySelectorAll('.lwbar button'),function(x){x.setAttribute('aria-pressed',x.dataset.p===lwPark)});
     get('/parks/'+lwPark+'/waits',60000).then(function(w){
       var kids=document.getElementById('lwKids').checked,sort=document.getElementById('lwSort').value;
-      var rides=(w.rides||[]).filter(function(r){return r.type==='ride'||r.type==='experience'});
+      var rides=(w.rides||[]).filter(function(r){return r.type==='ride'&&/^(OPERATING|DOWN|CLOSED|REFURBISHMENT)$/.test(r.status)&&!(r.status==='OPERATING'&&r.wait_minutes==null&&/castle|splash|smellephants|vehicles/i.test(r.name))});
       if(kids)rides=rides.filter(function(r){return minH(r.name)<=38});
-      var rank=function(r){return r.status==='OPERATING'?(r.wait_minutes==null?0.5:r.wait_minutes):9999};
+      var rank=function(r){return r.status==='OPERATING'?(r.wait_minutes==null?500:r.wait_minutes):9999};
       rides.sort(sort==='az'?function(a,c){return a.name.localeCompare(c.name)}:function(a,c){return rank(a)-rank(c)||a.name.localeCompare(c.name)});
       var up=rides.filter(function(r){return r.status==='OPERATING'}),down=rides.filter(function(r){return r.status==='DOWN'}).length;
       var head='<div class="lwsum">'+(w.park_open===false?'Park closed right now · ':'')+up.length+' open'+(down?' · '+down+' temporarily down':'')+'</div>';
