@@ -124,6 +124,13 @@ details.fold[open]>summary::after{transform:rotate(-135deg)}
 #more .ic{color:var(--brown)}
 .swipehint{text-align:center;font-size:11.5px;color:var(--muted);margin:14px 0 0}
 @media (min-width:721px){.swipehint{display:none}}
+
+.pk .pkb{font-size:14px}.pkrow{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--line)}.pkrow:first-child{border-top:0}
+.pkrow small{display:block;font-size:11.5px;color:var(--muted);font-weight:600}.pkrow b{white-space:nowrap;color:var(--navy)}.pkrow b.lo{color:var(--green)}.pkrow b.mid{color:#8A6D12}.pkrow b.hi{color:var(--rust)}.pkrow b.down{color:var(--muted)}
+.pkh{font-weight:700;color:var(--navy);margin:8px 0 2px}.pkh:first-child{margin-top:0}.pkmuted{color:var(--muted);font-weight:400}
+.pkcredit{display:inline-block;margin-top:8px;font-size:12px;font-weight:600}.pkwx{font-size:13.5px;margin:2px 0 4px}.pkalert{background:#FCE9DF;color:var(--rust);border-radius:8px;padding:6px 10px;font-size:13px;margin:4px 0}
+.lvl{border-radius:6px;padding:0 6px}.lvl.l1,.lvl.l2,.lvl.l3,.lvl.l4{background:#E3F1E8;color:#1F5F3A}.lvl.l5,.lvl.l6,.lvl.l7{background:#FFF3CF;color:#7A5A00}.lvl.l8,.lvl.l9,.lvl.l10{background:#FCE9DF;color:#9A3412}
+.pksel{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}.pksel select{font:600 14px Inter,sans-serif;color:var(--navy);border:1px solid var(--line);border-radius:8px;padding:4px 8px;background:#fff}
 </style>
 </head>
 <body>
@@ -454,6 +461,136 @@ document.querySelectorAll('.groc input').forEach(function(b,i){b.checked=!!s[i];
 
   // Works offline once opened
   if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(function(){})}
+})();
+</script>
+<script>
+/* Parky live data (free public API). Every box shows "Live data from parkypass.com". */
+(function(){
+  var API='https://api.parkypass.com/v1', TZ='America/New_York';
+  var q=location.search;
+  var demo=/[?&]parkydemo/.test(q);
+  var nowQ=(q.match(/[?&]now=([^&]+)/)||[])[1];
+  function now(){return nowQ?new Date(decodeURIComponent(nowQ)):new Date()}
+  var DAYS={
+    'Day 2':{date:'2027-01-28',parks:[['mk','Magic Kingdom',['Space Mountain','Buzz Lightyear','Dumbo','Barnstormer','Seven Dwarfs','Winnie the Pooh','Haunted Mansion','small world','Little Mermaid','TRON','PeopleMover']]]},
+    'Day 3':{date:'2027-01-29',parks:[['hs','Hollywood Studios',['Slinky Dog','Toy Story Mania','Rise of the Resistance','Alien Swirling','Runaway Railway','Smugglers Run']]]},
+    'Day 4':{date:'2027-01-30',parks:[['epcot','EPCOT',['Frozen Ever After','Gran Fiesta','Soarin','Living with the Land','Test Track','Cosmic Rewind','Seas with Nemo']]]},
+    'Day 6':{date:'2027-02-01',parks:[['ak','Animal Kingdom',["Na'vi River",'Kilimanjaro','Flight of Passage','Expedition Everest','Kali River']]]},
+    'Day 7':{date:'2027-02-02',parks:[['hs','Hollywood Studios',['Runaway Railway','Slinky Dog','Toy Story Mania','Alien Swirling','Smugglers Run']],['mk','Magic Kingdom',['Magic Carpets','Jungle Cruise','Big Thunder','Tiana','PhilharMagic']]]}
+  };
+  var cache={};
+  function get(path,ttl){
+    var k=path, c=cache[k];
+    if(c&&Date.now()-c.t<(ttl||60000))return Promise.resolve(c.v);
+    try{var s=JSON.parse(sessionStorage.getItem('pk:'+k)||'null');if(s&&Date.now()-s.t<(ttl||60000)){cache[k]=s;return Promise.resolve(s.v)}}catch(e){}
+    return fetch(API+path).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(v){
+      var e={t:Date.now(),v:v};cache[k]=e;try{sessionStorage.setItem('pk:'+k,JSON.stringify(e))}catch(x){}return v});
+  }
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function tm(iso){return new Date(iso).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:TZ})}
+  function ymd(d){return d.toLocaleDateString('en-CA',{timeZone:TZ})}
+  function addDays(s,n){var d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})}
+  function credit(r){var a=(r&&r.attribution)||{};return '<a class="pkcredit" href="'+esc(a.url||'https://parkypass.com/')+'" target="_blank" rel="noopener">'+esc(a.text||'Live data from parkypass.com')+' ↗</a>'}
+  function box(sec,id,title){var b=sec.querySelector('[data-pk="'+id+'"]');if(!b){b=document.createElement('div');b.className='card pk';b.dataset.pk=id;b.innerHTML='<h3>'+title+'</h3><div class="pkb"><span class="pkmuted">Loading…</span></div>';
+      var anchor=(id==='bus'&&sec.querySelector('.today'))?sec.querySelector('.today').nextSibling:sec.querySelector('.card');if(anchor)anchor.parentNode.insertBefore(b,anchor);else sec.appendChild(b)}return b}
+  function fail(b){b.querySelector('.pkb').innerHTML='<span class="pkmuted">Couldn’t reach Parky right now.</span> <a class="pkcredit" href="https://parkypass.com/" target="_blank" rel="noopener">Open parkypass.com ↗</a>'}
+  function match(list,names){return names.map(function(n){var nl=n.toLowerCase();return list.filter(function(r){return r.name.toLowerCase().indexOf(nl)>=0})[0]}).filter(Boolean)}
+
+  // ---- Plan-ahead box: crowd level + Multi Pass price + shows (if within 6 days)
+  function planBox(sec,cfg){
+    var b=box(sec,'plan','Crowds &amp; prices');
+    var today=ymd(now()), out=[], last=null;
+    var jobs=cfg.parks.map(function(p){
+      return Promise.all([get('/parks/'+p[0]+'/crowds?date='+cfg.date,3600000).catch(function(){return null}),
+                          get('/parks/'+p[0]+'/lightning-lane?date='+cfg.date,3600000).catch(function(){return null})]).then(function(r){
+        var c=r[0],l=r[1],d=c&&c.days&&c.days[0];last=c||l||last;
+        var row='<div class="pkrow"><b>'+p[1]+'</b><span>';
+        if(d&&d.date===cfg.date){row+='Crowd level <b class="lvl l'+Math.round(d.crowd_level)+'">'+d.crowd_level+'/10</b> <span class="pkmuted">(range '+d.level_low+'–'+d.level_high+')</span>'}
+        else row+='<span class="pkmuted">Crowd forecast from '+addDays(cfg.date,-29)+'</span>';
+        var mp=l&&l.date===cfg.date&&(l.prices||[]).filter(function(x){return x.product==='multi_pass'})[0];
+        row+='<br>'+(mp?'Multi Pass $'+mp.price+' per person':'<span class="pkmuted">Multi Pass price from '+addDays(cfg.date,-29)+'</span>');
+        out.push(row+'</span></div>');
+      });
+    });
+    Promise.all(jobs).then(function(){
+      b.querySelector('.pkb').innerHTML=out.join('')+'<p class="hnote">Forecasts, not guarantees. Single Pass prices show live on the day.</p>'+credit(last);
+    }).catch(function(){fail(b)});
+  }
+
+  // ---- Shows box (up to 6 days ahead)
+  function showsBox(sec,cfg){
+    var diff=(new Date(cfg.date+'T12:00:00')-new Date(ymd(now())+'T12:00:00'))/864e5;
+    if(!(demo||(diff>=0&&diff<=6)))return;
+    var date=demo&&!(diff>=0&&diff<=6)?ymd(now()):cfg.date;
+    var b=box(sec,'shows','Parades, fireworks &amp; shows');
+    var last=null,html='';
+    Promise.all(cfg.parks.map(function(p){return get('/parks/'+p[0]+'/showtimes?date='+date,1800000).then(function(r){last=r;
+      var list=(r.shows||[]).filter(function(s){return s.type!=='meet'&&!(s.times||[]).every(function(t){return /ticketed/i.test(t.kind)})});
+      list=list.filter(function(s){return /parade|fireworks|cavalcade|happily|luminous|fantasmic|starlight|festival of the lion|frozen|indiana|beauty and the beast|little mermaid|lion king/i.test(s.name)});
+      html+='<div class="pkh">'+p[1]+'</div>'+(list.length?list.map(function(s){return '<div class="pkrow"><span>'+esc(s.name)+'</span><b>'+(s.times||[]).filter(function(t){return !/ticketed/i.test(t.kind)}).map(function(t){return tm(t.start_at)}).join(', ')+'</b></div>'}).join(''):'<span class="pkmuted">Times not posted yet.</span>');
+    })})).then(function(){b.querySelector('.pkb').innerHTML=html+credit(last)}).catch(function(){fail(b)});
+  }
+
+  // ---- Live box (trip day, or ?parkydemo)
+  function liveBox(sec,cfg){
+    if(!(demo||ymd(now())===cfg.date))return;
+    var b=box(sec,'live','Live waits &amp; weather');
+    var last=null,html='';
+    Promise.all(cfg.parks.map(function(p){
+      return Promise.all([get('/parks/'+p[0]+'/waits',60000),get('/parks/'+p[0]+'/conditions',300000).catch(function(){return null})]).then(function(r){
+        var w=r[0],c=r[1];last=w;
+        html+='<div class="pkh">'+p[1]+(w.park_open===false?' <span class="pkmuted">(closed now)</span>':'')+'</div>';
+        var wx=c&&c.weather;
+        if(wx){var t=null,txt='';for(var k in wx){var v=wx[k];if(t===null&&typeof v==='number'&&/temp/i.test(k))t=/_c$|celsius/i.test(k)?Math.round(v*9/5+32):Math.round(v);if(!txt&&typeof v==='string'&&/desc|summary|condition|text/i.test(k))txt=v}
+          if(t!==null||txt)html+='<div class="pkwx">'+(t!==null?t+'°F ':'')+esc(txt)+'</div>'}
+        var al=c&&c.weather&&(c.weather.alerts||[]);if(al&&al.length)html+='<div class="pkalert">⚠ '+esc(al[0].headline||al[0].event||'Weather alert')+'</div>';
+        if(w.data_status!=='live'){html+='<span class="pkmuted">Live waits unavailable right now.</span>';return}
+        match(w.rides||[],p[2]).forEach(function(rd){
+          var s=rd.status,val=s==='OPERATING'?(rd.wait_minutes!=null?rd.wait_minutes+' min':'Open'):s==='DOWN'?'Down':s==='CLOSED'?'Closed':s==='REFURBISHMENT'?'Refurb':'—';
+          var ll=rd.lightning_lane&&rd.lightning_lane.return_start?'<small>LL '+tm(rd.lightning_lane.return_start)+'</small>':'';
+          html+='<div class="pkrow"><span>'+esc(rd.name)+ll+'</span><b class="'+(s==='OPERATING'?((rd.wait_minutes||0)>=60?'hi':(rd.wait_minutes||0)>=30?'mid':'lo'):'down')+'">'+val+'</b></div>';
+        });
+      });
+    })).then(function(){b.querySelector('.pkb').innerHTML=html+'<p class="hnote">Updated '+tm(new Date().toISOString())+'. LL = next Lightning Lane return time.</p>'+credit(last)}).catch(function(){fail(b)});
+  }
+
+  // ---- Next bus (Resort tab; also on the Home "Today" card during the trip)
+  var STOP_KEY='dz27-stop';
+  function busBox(sec,place){
+    var b=box(sec,'bus','Next bus from Caribbean Beach');
+    get('/buses?stop='+encodeURIComponent('Caribbean Beach'),60000).then(function(r){
+      var stops=r.stops||[];if(!stops.length){b.querySelector('.pkb').innerHTML='<span class="pkmuted">No bus predictions right now.</span>'+credit(r);return}
+      var pick='';try{pick=localStorage.getItem(STOP_KEY)||''}catch(e){}
+      var st=stops.filter(function(s){return s.stop_id===pick})[0]||stops[0];
+      var sel='<label class="pksel">Our stop: <select>'+stops.map(function(s){return '<option value="'+s.stop_id+'"'+(s===st?' selected':'')+'>'+esc(s.name.split(' at ')[0])+'</option>'}).join('')+'</select></label>';
+      var rows=(st.routes||[]).map(function(rt){
+        var m=rt.next_departure_at?Math.round((new Date(rt.next_departure_at)-new Date())/60000):null;
+        return '<div class="pkrow"><span>'+esc(rt.to.replace(' Park','').replace("Disney's ",'').replace(' Theme',''))+'</span><b>'+(m===null?'<span class="pkmuted">not running</span>':(m<=0?'now':m+' min')+' <small>('+tm(rt.next_departure_at)+')</small>')+'</b></div>'}).join('');
+      b.querySelector('.pkb').innerHTML=sel+rows+'<p class="hnote">From Disney’s bus tracking. EPCOT and Hollywood Studios: take the Skyliner (from Jan 31).</p>'+credit(r);
+      b.querySelector('select').onchange=function(e){try{localStorage.setItem(STOP_KEY,e.target.value)}catch(x){}busBox(sec,place)};
+    }).catch(function(){fail(b)});
+  }
+
+  // ---- Prices table on the Multi Pass & Single Pass tab
+  function pricesBox(sec){
+    var b=box(sec,'prices','Real Multi Pass prices for our dates');
+    var order=['Day 2','Day 3','Day 4','Day 7'],rows=[],last=null;
+    Promise.all(order.map(function(d){var cfg=DAYS[d];return Promise.all(cfg.parks.slice(0,1).map(function(p){return get('/parks/'+p[0]+'/lightning-lane?date='+cfg.date,3600000).then(function(l){last=l;
+      var mp=l.date===cfg.date&&(l.prices||[]).filter(function(x){return x.product==='multi_pass'})[0];
+      rows.push([cfg.date,'<div class="pkrow"><span>'+new Date(cfg.date+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' · '+p[1]+'</span><b>'+(mp?'$'+mp.price+' pp':'<span class="pkmuted">from '+addDays(cfg.date,-29)+'</span>')+'</b></div>'])})}))}))
+    .then(function(){rows.sort();b.querySelector('.pkb').innerHTML=rows.map(function(r){return r[1]}).join('')+'<p class="hnote">Per person, plus tax. Animal Kingdom: Single Pass only. Single Pass prices appear live on the day.</p>'+credit(last)}).catch(function(){fail(b)});
+  }
+
+  function render(){
+    var sec=document.querySelector('main section:not([hidden])');if(!sec)return;var name=sec.dataset.tab,cfg=DAYS[name];
+    if(cfg){planBox(sec,cfg);showsBox(sec,cfg);liveBox(sec,cfg)}
+    if(name==='Resort')busBox(sec);
+    if(/Single Pass/.test(name))pricesBox(sec);
+    if(name==='Overview'){var t=document.querySelector('.today');var idx=Math.floor((new Date(ymd(now())+'T12:00:00')-new Date('2027-01-27T12:00:00'))/864e5);if(t&&!t.hidden&&idx>=0&&idx<7)busBox(sec)}
+  }
+  document.addEventListener('click',function(e){if(e.target.closest('#tabs button,#bnav button,#dstrip button,#more button,.day,.today button'))setTimeout(render,60)});
+  document.addEventListener('touchend',function(){setTimeout(render,120)},{passive:true});
+  render();setInterval(function(){if(!document.hidden)render()},60000);
 })();
 </script>
 </body>
