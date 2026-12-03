@@ -131,6 +131,7 @@ details.fold[open]>summary::after{transform:rotate(-135deg)}
 .pkcredit{display:inline-block;margin-top:8px;font-size:12px;font-weight:600}.pkwx{font-size:13.5px;margin:2px 0 4px}.pkalert{background:#FCE9DF;color:var(--rust);border-radius:8px;padding:6px 10px;font-size:13px;margin:4px 0}
 .lvl{border-radius:6px;padding:0 6px}.lvl.l1,.lvl.l2,.lvl.l3,.lvl.l4{background:#E3F1E8;color:#1F5F3A}.lvl.l5,.lvl.l6,.lvl.l7{background:#FFF3CF;color:#7A5A00}.lvl.l8,.lvl.l9,.lvl.l10{background:#FCE9DF;color:#9A3412}
 .pksel{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}.pksel select{font:600 14px Inter,sans-serif;color:var(--navy);border:1px solid var(--line);border-radius:8px;padding:4px 8px;background:#fff}
+.pkshow{flex-direction:column;gap:2px}.pkshow b{white-space:normal;font-weight:600}
 .pkdemo{background:#FFF3CF;color:#5A4500;font-size:13px;padding:8px 14px;text-align:center;border-bottom:1px solid #E6C65C}.pkdemo a{margin-left:6px;font-weight:700}
 </style>
 </head>
@@ -538,7 +539,7 @@ document.querySelectorAll('.groc input').forEach(function(b,i){b.checked=!!s[i];
     Promise.all(cfg.parks.map(function(p){return get('/parks/'+p[0]+'/showtimes?date='+date,1800000).then(function(r){last=r;
       var list=(r.shows||[]).filter(function(s){return s.type!=='meet'&&!(s.times||[]).every(function(t){return /ticketed/i.test(t.kind)})});
       list=list.filter(function(s){return /parade|fireworks|cavalcade|happily|luminous|fantasmic|starlight|festival of the lion|frozen|indiana|beauty and the beast|little mermaid|lion king/i.test(s.name)});
-      html+='<div class="pkh">'+p[1]+'</div>'+(list.length?list.map(function(s){return '<div class="pkrow"><span>'+esc(s.name)+'</span><b>'+(s.times||[]).filter(function(t){return !/ticketed/i.test(t.kind)}).map(function(t){return tm(t.start_at)}).join(', ')+'</b></div>'}).join(''):'<span class="pkmuted">Times not posted yet.</span>');
+      html+='<div class="pkh">'+p[1]+'</div>'+(list.length?list.map(function(s){return '<div class="pkrow pkshow"><span>'+esc(s.name)+'</span><b>'+(s.times||[]).filter(function(t){return !/ticketed/i.test(t.kind)}).map(function(t){return tm(t.start_at)}).join(', ')+'</b></div>'}).join(''):'<span class="pkmuted">Times not posted yet.</span>');
     })})).then(function(){b.querySelector('.pkb').innerHTML=html+credit(last)}).catch(function(){fail(b)});
   }
 
