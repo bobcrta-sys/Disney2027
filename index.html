@@ -580,17 +580,28 @@ document.querySelectorAll('.groc input').forEach(function(b,i){b.checked=!!s[i];
   var STOP_KEY='dz27-stop';
   function busBox(sec,place){
     var b=box(sec,'bus','Next bus from Caribbean Beach');
+    var body=b.querySelector('.pkb');
+    if(document.activeElement&&b.contains(document.activeElement))return; // don't redraw while the menu is open
     get('/buses?stop='+encodeURIComponent('Caribbean Beach'),60000).then(function(r){
-      var stops=r.stops||[];if(!stops.length){b.querySelector('.pkb').innerHTML='<span class="pkmuted">No bus predictions right now.</span>'+credit(r);return}
-      var pick='';try{pick=localStorage.getItem(STOP_KEY)||''}catch(e){}
-      var st=stops.filter(function(s){return s.stop_id===pick})[0]||stops[0];
-      var sel='<label class="pksel">Our stop: <select>'+stops.map(function(s){return '<option value="'+s.stop_id+'"'+(s===st?' selected':'')+'>'+esc(s.name.split(' at ')[0])+'</option>'}).join('')+'</select></label>';
-      var rows=(st.routes||[]).map(function(rt){
-        var m=rt.next_departure_at?Math.round((new Date(rt.next_departure_at)-new Date())/60000):null;
-        return '<div class="pkrow"><span>'+esc(rt.to.replace(' Park','').replace("Disney's ",'').replace(' Theme',''))+'</span><b>'+(m===null?'<span class="pkmuted">not running</span>':(m<=0?'now':m+' min')+' <small>('+tm(rt.next_departure_at)+')</small>')+'</b></div>'}).join('');
-      b.querySelector('.pkb').innerHTML=sel+rows+'<p class="hnote">From Disney’s bus tracking. EPCOT and Hollywood Studios: take the Skyliner (from Jan 31).</p>'+credit(r);
-      b.querySelector('select').onchange=function(e){try{localStorage.setItem(STOP_KEY,e.target.value)}catch(x){}busBox(sec,place)};
-    }).catch(function(){fail(b)});
+      var stops=r.stops||[];if(!stops.length){body.innerHTML='<span class="pkmuted">No bus predictions right now.</span>'+credit(r);return}
+      var sel=body.querySelector('select.pkstop');
+      if(!sel){
+        body.innerHTML='<label class="pksel">Our stop: <select class="pkstop"></select></label><div class="pkrows"></div><p class="hnote">From Disney\u2019s bus tracking. EPCOT and Hollywood Studios: take the Skyliner (from Jan 31).</p><span class="pkcr"></span>';
+        sel=body.querySelector('select.pkstop');
+        sel.innerHTML=stops.map(function(s){return '<option value="'+s.stop_id+'">'+esc(s.name.split(' at ')[0])+'</option>'}).join('');
+        var pick='';try{pick=localStorage.getItem(STOP_KEY)||''}catch(e){}
+        if(pick&&stops.some(function(s){return s.stop_id===pick}))sel.value=pick;
+        sel.addEventListener('change',function(){try{localStorage.setItem(STOP_KEY,sel.value)}catch(x){}draw()});
+      }
+      function draw(){
+        var st=stops.filter(function(s){return s.stop_id===sel.value})[0]||stops[0];
+        body.querySelector('.pkrows').innerHTML=(st.routes||[]).map(function(rt){
+          var m=rt.next_departure_at?Math.round((new Date(rt.next_departure_at)-new Date())/60000):null;
+          return '<div class="pkrow"><span>'+esc(rt.to.replace(' Park','').replace("Disney's ",'').replace(' Theme',''))+'</span><b>'+(m===null?'<span class="pkmuted">not running</span>':(m<=0?'now':m+' min')+' <small>('+tm(rt.next_departure_at)+')</small>')+'</b></div>'}).join('');
+        body.querySelector('.pkcr').innerHTML=credit(r);
+      }
+      draw();
+    }).catch(function(){if(!body.querySelector('select.pkstop'))fail(b)});
   }
 
   // ---- Prices table on the Multi Pass & Single Pass tab
@@ -637,7 +648,7 @@ document.querySelectorAll('.groc input').forEach(function(b,i){b.checked=!!s[i];
     if(name==='Overview'){var t=document.querySelector('.today');var idx=Math.floor((new Date(ymd(now())+'T12:00:00')-new Date('2027-01-27T12:00:00'))/864e5);if(t&&!t.hidden&&idx>=0&&idx<7)busBox(sec)}
   }
   document.addEventListener('click',function(e){if(e.target.closest('#tabs button,#bnav button,#dstrip button,#more button,.day,.today button'))setTimeout(render,60)});
-  document.addEventListener('touchend',function(){setTimeout(render,120)},{passive:true});
+  var lastTab='';document.addEventListener('touchend',function(e){if(e.target.closest('select,input,label'))return;setTimeout(function(){var v=document.querySelector('main section:not([hidden])');if(v&&v.dataset.tab!==lastTab){lastTab=v.dataset.tab;render()}},120)},{passive:true});
   render();setInterval(function(){if(!document.hidden)render()},60000);
 })();
 </script>
