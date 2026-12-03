@@ -141,6 +141,11 @@ details.fold[open]>summary::after{transform:rotate(-135deg)}
 .cc small{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--brown);font-weight:700}.cc b{font-family:Cinzel,Georgia,serif;font-size:16px}.cc span{font-size:11.5px;font-weight:700}.cc i{font-style:normal;font-size:9.5px;color:var(--muted);white-space:nowrap}
 .cc.lo{background:#E3F1E8;border-color:#BBDDC6}.cc.lo span{color:#1F5F3A}.cc.mid{background:#FFF3CF;border-color:#EBD48A}.cc.mid span{color:#7A5A00}.cc.hi{background:#FCE9DF;border-color:#F0C2AA}.cc.hi span{color:#9A3412}
 .cc.rest{background:#F3F1EA;cursor:default}.cc.rest span{color:var(--muted);font-weight:600}.cc.na span{color:var(--muted)}
+.wx{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0}
+.wxrow{display:flex;align-items:center;gap:12px}.wxrow>div:nth-child(2){flex:1;min-width:0}.wxrow b{display:block;color:var(--navy);font-size:15px}.wxrow span{font-size:12.5px;color:var(--muted)}
+.wxi{width:34px;height:34px;flex:0 0 34px;fill:none;stroke:#C9A227;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.wxnow{text-align:center;border-left:1px solid var(--line);padding-left:12px}.wxnow small{display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--brown);font-weight:700}.wxnow b{font-family:Cinzel,Georgia,serif;font-size:22px}.wxnow span{font-size:11px}
+.wxhours{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-top:8px;border-top:1px solid var(--line);padding-top:8px;text-align:center}.wxhours small{display:block;font-size:10.5px;color:var(--muted)}.wxhours b{display:block;font-size:13px;color:var(--navy)}.wxhours i{font-style:normal;font-size:10.5px;color:#2B6CB0}
 </style>
 </head>
 <body>
@@ -681,6 +686,45 @@ document.querySelectorAll('.groc input').forEach(function(b,i){b.checked=!!s[i];
   document.addEventListener('click',function(e){if(e.target.closest('#tabs button,#bnav button,#dstrip button,#more button,.day,.today button'))setTimeout(render,60)});
   var lastTab='';document.addEventListener('touchend',function(e){if(e.target.closest('select,input,label'))return;setTimeout(function(){var v=document.querySelector('main section:not([hidden])');if(v&&v.dataset.tab!==lastTab){lastTab=v.dataset.tab;render()}},120)},{passive:true});
   render();setInterval(function(){if(!document.hidden)render()},60000);
+})();
+</script>
+
+<script>
+/* Weather for each trip day: Open-Meteo (free, no key). Forecasts reach 16 days ahead. */
+(function(){
+  var TZ='America/New_York',demo=/[?&]parkydemo/.test(location.search);
+  var URL='https://api.open-meteo.com/v1/forecast?latitude=28.385&longitude=-81.564&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&current=temperature_2m,apparent_temperature,weather_code&hourly=temperature_2m,precipitation_probability&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=16';
+  var CODES={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Cloudy',45:'Fog',48:'Fog',51:'Light drizzle',53:'Drizzle',55:'Drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Light snow',73:'Snow',75:'Snow',80:'Showers',81:'Showers',82:'Heavy showers',95:'Thunderstorms',96:'Thunderstorms',99:'Thunderstorms'};
+  function icon(c){var sun='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',cloud='<path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 18z"/>',rain=cloud+'<path d="M9 20l-1 2M13 20l-1 2M17 20l-1 2"/>',storm=cloud+'<path d="M12 18l-2 3h3l-2 3"/>';
+    var p=c<=1?sun:c<=3||c===45||c===48?cloud:c>=95?storm:rain;return '<svg class="wxi" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'}
+  function ymd(d){return d.toLocaleDateString('en-CA',{timeZone:TZ})}
+  var trip=['2027-01-27','2027-01-28','2027-01-29','2027-01-30','2027-01-31','2027-02-01','2027-02-02','2027-02-03'];
+  if(demo){var b=new Date(ymd(new Date())+'T12:00:00');b.setDate(b.getDate()+9);trip=trip.map(function(_,i){var d=new Date(b);d.setDate(d.getDate()+i);return d.toLocaleDateString('en-CA')})}
+  var data=null,at=0;
+  function load(){if(data&&Date.now()-at<15*60000)return Promise.resolve(data);
+    return fetch(URL).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){data=j;at=Date.now();return j})}
+  function nice(d){return new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})}
+  function render(){
+    var sec=document.querySelector('main section[data-day]:not([hidden])');if(!sec)return;
+    var i=+sec.dataset.tab.slice(4)-1,date=trip[i];if(!date)return;
+    var el=sec.querySelector('.wx');
+    if(!el){el=document.createElement('div');el.className='wx';var f=sec.querySelector('.facts')||sec.querySelector('.hours')||sec.querySelector('h2');f.parentNode.insertBefore(el,f.nextSibling)}
+    load().then(function(j){
+      var k=j.daily.time.indexOf(date),today=ymd(new Date());
+      if(k<0){var from=new Date(date+'T12:00:00');from.setDate(from.getDate()-15);el.innerHTML='<div class="wxrow">'+icon(1)+'<div><b>Weather</b><span>Forecast from '+nice(from.toLocaleDateString('en-CA'))+'. Late January in Orlando is usually about 72° by day and 50° at night.</span></div></div>';return}
+      var c=j.daily.weather_code[k],hi=Math.round(j.daily.temperature_2m_max[k]),lo=Math.round(j.daily.temperature_2m_min[k]),pp=j.daily.precipitation_probability_max[k];
+      var html='<div class="wxrow">'+icon(c)+'<div><b>'+(CODES[c]||'Forecast')+' · '+hi+'° / '+lo+'°</b><span>'+(pp!=null?pp+'% chance of rain':'')+(lo<55?' · bring a layer for the morning':'')+'</span></div>';
+      if(date===today&&j.current){var cur=j.current;html+='<div class="wxnow"><small>Now</small><b>'+Math.round(cur.temperature_2m)+'°</b><span>feels '+Math.round(cur.apparent_temperature)+'°</span></div>';}
+      html+='</div>';
+      if(date===today&&j.hourly){var h=new Date().toLocaleString('en-US',{hour:'numeric',hour12:false,timeZone:TZ})|0,cells=[];
+        for(var x=0;x<j.hourly.time.length&&cells.length<8;x++){var t=j.hourly.time[x];if(t.slice(0,10)===date&&+t.slice(11,13)>=h&&+t.slice(11,13)%2===h%2)cells.push('<div><small>'+((+t.slice(11,13))%12||12)+(+t.slice(11,13)<12?'a':'p')+'</small><b>'+Math.round(j.hourly.temperature_2m[x])+'°</b><i>'+j.hourly.precipitation_probability[x]+'%</i></div>')}
+        if(cells.length)html+='<div class="wxhours">'+cells.join('')+'</div>'}
+      el.innerHTML=html+'<a class="pkcredit" href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com ↗</a>';
+    }).catch(function(){el.innerHTML=''});
+  }
+  document.addEventListener('click',function(e){if(e.target.closest('#tabs button,#bnav button,#dstrip button,#more button,.day,.today button,.cc'))setTimeout(render,60)});
+  var last='';document.addEventListener('touchend',function(e){if(e.target.closest('select,input,label'))return;setTimeout(function(){var v=document.querySelector('main section:not([hidden])');if(v&&v.dataset.tab!==last){last=v.dataset.tab;render()}},150)},{passive:true});
+  render();setInterval(function(){if(!document.hidden)render()},10*60000);
 })();
 </script>
 </body>
