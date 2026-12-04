@@ -148,6 +148,31 @@ details.fold[open]>summary::after{transform:rotate(-135deg)}
 .wxnow{text-align:center;border-left:1px solid var(--line);padding-left:12px}.wxnow small{display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--brown);font-weight:700}.wxnow b{font-family:Cinzel,Georgia,serif;font-size:22px}.wxnow span{font-size:11px}
 .wxhours{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-top:8px;border-top:1px solid var(--line);padding-top:8px;text-align:center}.wxhours small{display:block;font-size:10.5px;color:var(--muted)}.wxhours b{display:block;font-size:13px;color:var(--navy)}.wxhours i{font-style:normal;font-size:10.5px;color:#2B6CB0}
 .wxcal[hidden]{display:none}.wxc .wxi{width:18px;height:18px;flex:0 0 auto;margin:2px 0}.wxc span{font-size:12px;font-weight:700}.wxc span em{font-style:normal;font-weight:500;color:var(--muted);margin-left:2px}.wxc i{font-style:normal;font-size:9.5px;color:#2F6FA6;white-space:nowrap}
+
+/* Navy & Gold app layout (Dec 2026) */
+body.inner header{padding:10px 20px;padding-top:calc(10px + env(safe-area-inset-top))}
+body.inner header .kicker,body.inner header p,body.inner header .count,body.inner header .stars{display:none}
+body.inner header h1{font-size:18px;margin:0}
+body.inner .bar{height:3px}
+.dayhero{background:var(--navy);color:var(--cream);margin:-16px -14px 14px;padding:18px 20px 20px;border-bottom:4px solid var(--gold)}
+.dayhero .dk{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold2);font-weight:600}
+.dayhero h2{color:var(--cream);font-size:28px;line-height:1.1;margin:6px 0 4px}
+.dayhero h2 svg,.dayhero h2 .hd{display:none}
+.dayhero .hours{display:block;background:none;color:#DCE3F2;padding:0;margin:0;font-weight:500;font-size:14px;border-radius:0}
+.nextup{background:var(--navy);color:var(--cream);border-radius:16px;padding:14px 18px;margin:12px 0}
+.nextup small{display:block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold2);font-weight:700}
+.nextup b{display:block;font-family:Cinzel,Georgia,serif;font-size:19px;line-height:1.25;margin:4px 0 2px}
+.nextup span{display:block;font-size:13.5px;color:#DCE3F2;line-height:1.45}
+.day{border-radius:14px;padding:12px 14px;gap:14px}
+.day .d{width:46px;text-align:center}
+.day .d b{font-size:22px;display:block;line-height:1.1}
+.day .t b{font-size:15px}
+.day.rest{background:#F3ECD6}
+.day.today{background:var(--navy);border-color:var(--navy)}
+.day.today .d small{color:var(--gold2)}.day.today .d b,.day.today .t b{color:var(--cream)}.day.today .t span{color:#DCE3F2}
+.day .badge{margin-left:auto;font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--navy);background:var(--gold2);border-radius:6px;padding:3px 7px}
+.chip{border-radius:6px}
+.chip.b{color:var(--cream);background:var(--navy)}.chip.t{color:var(--navy);background:var(--gold2)}.chip.w{color:var(--brown);background:#F3ECD6}.chip.p{color:var(--muted);background:#fff;border:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -172,8 +197,13 @@ details.fold[open]>summary::after{transform:rotate(-135deg)}
 <div class="fact"><small>Passes open</small><b>Wed, Jan 20 · 7 AM</b></div>
 <div class="fact"><small>Hotel</small><b>Caribbean Beach</b></div>
 </div>
-<div id="dayList"></div>
 <div class="tip">Park hours are from Disney's posted schedule as of Dec 1, 2026 and can still change. Check the My Disney Experience app the week before.</div>
+</section>
+
+<section data-tab="Days">
+<h2>Day by Day</h2>
+<p class="sub">Caribbean Beach · 5 park days with Sunday off</p>
+<div id="dayList"></div>
 </section>
 
 <section data-tab="Day 1" data-day>
@@ -322,21 +352,9 @@ details.fold[open]>summary::after{transform:rotate(-135deg)}
 </ul><a class="btn" href="https://disneyworld.disney.go.com/resorts/caribbean-beach-resort/recreation/" target="_blank" rel="noopener">Activities &amp; schedule ↗</a><p class="hnote">Disney posts a monthly activity schedule on that page. The January schedule usually appears near the start of the month.</p></div>
 </section>
 
-<section data-tab="To Do">
-<h2>Before We Go</h2>
-<div class="card"><ul class="check">
-<li><span class="when">By Jan 19</span><span>Link your tickets and hotel reservation in the My Disney Experience app, and agree on Multi Pass and Single Pass picks</span></li>
-<li><span class="when">Jan 20 · 7 AM</span><span>Buy passes: Single Passes first (they sell out), then Multi Pass for every park day except Animal Kingdom. Each day is a separate purchase</span></li>
-<li><span class="when">Jan 22 · 7 AM</span><span>Friends joining Fri–Sat buy their Multi Pass and Single Pass</span></li>
-<li><span class="when">Week before</span><span>Recheck park hours and show times in the app</span></li>
-<li><span class="when">Day before</span><span>Online check-in in the app; charge phones and battery packs</span></li>
-</ul></div>
-<div class="card"><h3>Multi Pass &amp; Single Pass booking, Jan 20 at 7 AM</h3><ul>
-<li>One person books every park day for the whole group; see the Multi &amp; Single Pass tab for the picks</li>
-<li>Book Single Passes first (Seven Dwarfs, TRON, Rise of the Resistance, Cosmic Rewind, Flight of Passage), then Multi Pass</li>
-<li>Everyone must be linked as friends in the app by Jan 19 so one person can buy for all</li>
-</ul></div>
-<div class="card"><h3>Groceries &amp; supplies</h3><p class="hnote" style="margin-top:0">Order delivery for Jan 27, or add a Publix stop to the airport van ($24.60). Ticks are saved on this phone only.</p><div class="groc"><div class="gcol"><h4>Breakfast</h4><label><input type="checkbox"> Bagels, English muffins</label><label><input type="checkbox"> Cheerios, oatmeal cups</label><label><input type="checkbox"> Yogurt</label><label><input type="checkbox"> Breakfast bars or muffins</label></div><div class="gcol"><h4>Lunch & snacks</h4><label><input type="checkbox"> Bread, peanut butter, jelly</label><label><input type="checkbox"> Granola bars</label><label><input type="checkbox"> Cheese sticks</label><label><input type="checkbox"> Chips, cookies, lollipops</label></div><div class="gcol"><h4>Drinks</h4><label><input type="checkbox"> Water bottles (2 cases)</label><label><input type="checkbox"> Liquid IV</label><label><input type="checkbox"> Whole milk</label><label><input type="checkbox"> Margarita mix, wine (adults)</label></div><div class="gcol"><h4>Fruit</h4><label><input type="checkbox"> Bananas</label><label><input type="checkbox"> Apples</label><label><input type="checkbox"> Green grapes</label><label><input type="checkbox"> Clementines</label></div><div class="gcol"><h4>Kids</h4><label><input type="checkbox"> Pull-ups or swim diapers, if needed</label><label><input type="checkbox"> Wipes</label><label><input type="checkbox"> Applesauce pouches</label><label><input type="checkbox"> Kids' cups with lids</label></div><div class="gcol"><h4>Other</h4><label><input type="checkbox"> Sunscreen</label><label><input type="checkbox"> Ziploc bags</label><label><input type="checkbox"> Paper plates, utensils</label><label><input type="checkbox"> Ponchos</label></div></div></div>
+<section data-tab="Groceries">
+<h2>Groceries &amp; Supplies</h2>
+<div class="card"><p class="hnote" style="margin-top:0">Order delivery for Jan 27, or add a Publix stop to the airport van ($24.60). Ticks are saved on this phone only.</p><div class="groc"><div class="gcol"><h4>Breakfast</h4><label><input type="checkbox"> Bagels, English muffins</label><label><input type="checkbox"> Cheerios, oatmeal cups</label><label><input type="checkbox"> Yogurt</label><label><input type="checkbox"> Breakfast bars or muffins</label></div><div class="gcol"><h4>Lunch & snacks</h4><label><input type="checkbox"> Bread, peanut butter, jelly</label><label><input type="checkbox"> Granola bars</label><label><input type="checkbox"> Cheese sticks</label><label><input type="checkbox"> Chips, cookies, lollipops</label></div><div class="gcol"><h4>Drinks</h4><label><input type="checkbox"> Water bottles (2 cases)</label><label><input type="checkbox"> Liquid IV</label><label><input type="checkbox"> Whole milk</label><label><input type="checkbox"> Margarita mix, wine (adults)</label></div><div class="gcol"><h4>Fruit</h4><label><input type="checkbox"> Bananas</label><label><input type="checkbox"> Apples</label><label><input type="checkbox"> Green grapes</label><label><input type="checkbox"> Clementines</label></div><div class="gcol"><h4>Kids</h4><label><input type="checkbox"> Pull-ups or swim diapers, if needed</label><label><input type="checkbox"> Wipes</label><label><input type="checkbox"> Applesauce pouches</label><label><input type="checkbox"> Kids' cups with lids</label></div><div class="gcol"><h4>Other</h4><label><input type="checkbox"> Sunscreen</label><label><input type="checkbox"> Ziploc bags</label><label><input type="checkbox"> Paper plates, utensils</label><label><input type="checkbox"> Ponchos</label></div></div></div>
 </section>
 <section data-tab="Multi &amp; Single Pass">
 <h2>Multi Pass &amp; Single Pass</h2>
@@ -362,13 +380,14 @@ details.fold[open]>summary::after{transform:rotate(-135deg)}
 </main>
 <div id="more" role="menu"></div>
 <nav id="bnav" aria-label="Sections"></nav>
-<footer>Updated Dec 3, 2026</footer>
+<footer>Updated Dec 4, 2026</footer>
 <script>
 (function(){
   var sections=[].slice.call(document.querySelectorAll('main section'));
   var tabs=document.getElementById('tabs');
   var short={'Day 1':'Wed 27','Day 2':'Thu 28','Day 3':'Fri 29','Day 4':'Sat 30','Day 5':'Sun 31','Day 6':'Mon 1','Day 7':'Tue 2','Day 8':'Wed 3'};
   function show(name,scroll){
+    document.body.classList.toggle('inner',name!=='Overview');
     sections.forEach(function(s){s.hidden=s.dataset.tab!==name});
     [].forEach.call(tabs.children,function(b){b.setAttribute('aria-selected',b.dataset.tab===name)});
     var b=tabs.querySelector('[data-tab="'+name+'"]'); if(b&&b.scrollIntoView) b.scrollIntoView({inline:'center',block:'nearest'});
@@ -414,14 +433,15 @@ document.querySelectorAll('.groc input').forEach(function(b,i){b.checked=!!s[i];
   var tabsBtn=function(n){return document.querySelector('#tabs [data-tab="'+n+'"]')};
   var go=function(n){var b=tabsBtn(n); if(b) b.click(); more.classList.remove('on')};
   var IC={"clock": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/></svg>", "home": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 11 12 4l8 7\"/><path d=\"M6 10v9h4v-5h4v5h4v-9\"/></svg>", "cal": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4\" y=\"5.5\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M4 10h16M8.5 3.5v4M15.5 3.5v4\"/></svg>", "dine": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 3v7a2 2 0 0 0 2 2v9M11 3v7a2 2 0 0 1-2 2M9 3v6\"/><path d=\"M17 21V3c-2 1.5-3 4-3 7s1 4 3 4\"/></svg>", "hotel": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 21V9l8-5 8 5v12\"/><path d=\"M9 21v-5h6v5M8 11h.01M12 11h.01M16 11h.01\"/></svg>", "menu": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 7h16M4 12h16M4 17h16\"/></svg>", "bolt": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M13 3 5 14h6l-1 7 8-11h-6z\"/></svg>", "check": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><path d=\"m8 12 3 3 5-6\"/></svg>", "ruler": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 17 17 3l4 4L7 21z\"/><path d=\"m7 13 2 2M10 10l2 2M13 7l2 2\"/></svg>"};
-  var items=[['Home',IC.home,'Overview'],['Days',IC.cal,'DAYS'],['Dining',IC.dine,'Dining'],['Resort',IC.hotel,'Resort'],['More',IC.menu,'MORE']];
-  var moreItems=[['Live Waits',IC.clock],['Multi & Single Pass',IC.bolt],['To Do',IC.check],['Heights',IC.ruler]];
+  var items=[['Today',IC.home,'TODAY'],['Days',IC.cal,'Days'],['Dining',IC.dine,'Dining'],['Waits',IC.clock,'Live Waits'],['More',IC.menu,'MORE']];
+  var moreItems=[['Multi & Single Pass',IC.bolt],['Resort',IC.hotel],['Heights',IC.ruler],['Groceries',IC.check]];
   var lastDay='Day 1';
   var start=new Date(2027,0,27),now=new Date(),idx=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-start)/864e5);
   if(idx>=0&&idx<8) lastDay='Day '+(idx+1);
+  var todayTab=(idx>=0&&idx<8)?'Day '+(idx+1):'Overview';
   items.forEach(function(it){var b=document.createElement('button');b.type='button';b.dataset.k=it[2];
     b.innerHTML='<span class="i">'+it[1]+'</span>'+it[0];
-    b.onclick=function(){ if(it[2]==='DAYS') go(lastDay); else if(it[2]==='MORE') more.classList.toggle('on'); else go(it[2]); };
+    b.onclick=function(){ if(it[2]==='TODAY') go(todayTab); else if(it[2]==='MORE') more.classList.toggle('on'); else go(it[2]); };
     bnav.appendChild(b);});
   moreItems.forEach(function(it){var b=document.createElement('button');b.type='button';b.dataset.k=it[0];
     b.innerHTML='<span>'+it[1]+'</span>'+it[0];b.onclick=function(){go(it[0])};more.appendChild(b);});
@@ -433,7 +453,7 @@ document.querySelectorAll('.groc input').forEach(function(b,i){b.checked=!!s[i];
     var isDay=/^Day \d$/.test(name); if(isDay) lastDay=name;
     strip.classList.toggle('on',isDay);
     var inMore=moreItems.some(function(m){return m[0]===name});
-    [].forEach.call(bnav.children,function(b){var k=b.dataset.k;b.setAttribute('aria-current',k===name||(k==='DAYS'&&isDay)||(k==='MORE'&&inMore))});
+    [].forEach.call(bnav.children,function(b){var k=b.dataset.k;b.setAttribute('aria-current',(k==='TODAY'&&name===todayTab)||(k==='Days'&&(name==='Days'||(isDay&&name!==todayTab)))||k===name||(k==='MORE'&&inMore))});
     [].forEach.call(strip.children,function(b){b.setAttribute('aria-current',b.dataset.k===name)});
     [].forEach.call(more.children,function(b){b.setAttribute('aria-current',b.dataset.k===name)});
   };
@@ -757,6 +777,53 @@ document.querySelectorAll('.groc input').forEach(function(b,i){b.checked=!!s[i];
   document.addEventListener('click',function(e){if(e.target.closest('#tabs button,#bnav button,#dstrip button,#more button,.day,.today button,.cc'))setTimeout(render,60)});
   var last='';document.addEventListener('touchend',function(e){if(e.target.closest('select,input,label'))return;setTimeout(function(){var v=document.querySelector('main section:not([hidden])');if(v&&v.dataset.tab!==last){last=v.dataset.tab;render()}},150)},{passive:true});
   render();setInterval(function(){if(!document.hidden)render()},10*60000);
+})();
+</script>
+<script>
+(function(){
+  var q=(location.search.match(/[?&]now=([^&]+)/)||[])[1];
+  function nowD(){return q?new Date(decodeURIComponent(q)):new Date()}
+  var start=new Date(2027,0,27);
+  function mins(t){var m=t.match(/(\d+):(\d+)\s*(AM|PM)/i);if(!m)return null;var h=+m[1]%12;if(/pm/i.test(m[3]))h+=12;return h*60+ +m[2]}
+  var days=[].slice.call(document.querySelectorAll('main section[data-day]'));
+  days.forEach(function(s,i){
+    var h2=s.querySelector('h2'),span=h2.querySelector('span')||h2,txt=span.textContent,parts=txt.split(' · ');
+    if(parts.length>1){span.innerHTML='<span class="hd">'+parts[0]+' · </span>'+parts.slice(1).join(' · ')}
+    var hero=document.createElement('div');hero.className='dayhero';
+    var dk=document.createElement('div');dk.className='dk';dk.textContent='Day '+(i+1)+' of '+days.length+' · '+parts[0];
+    hero.appendChild(dk);s.insertBefore(hero,h2);hero.appendChild(h2);
+    var hrs=s.querySelector(':scope > .hours');if(!hrs){var sub=s.querySelector(':scope > .sub');if(sub){sub.classList.add('hours');hrs=sub}}
+    if(hrs)hero.appendChild(hrs);
+    var nu=document.createElement('div');nu.className='nextup';nu.hidden=true;hero.parentNode.insertBefore(nu,hero.nextSibling);
+  });
+  function tick(){
+    var n=nowD(),idx=Math.floor((new Date(n.getFullYear(),n.getMonth(),n.getDate())-start)/864e5),cm=n.getHours()*60+n.getMinutes();
+    days.forEach(function(s,i){
+      var nu=s.querySelector('.nextup'),rows=[].slice.call(s.querySelectorAll('.hour li')).filter(function(li){var h=li.querySelector('.hh');return h&&mins(h.textContent)!==null});
+      if(!rows.length){nu.hidden=true;return}
+      var pick=rows[0],lbl='First up',sub='';
+      if(i===idx){pick=null;for(var r=0;r<rows.length;r++){var t=mins(rows[r].querySelector('.hh').textContent);if(t>cm){pick=rows[r];var d=t-cm;lbl='Next up · in '+(d<60?d+' min':Math.floor(d/60)+' hr'+(d%60?' '+d%60+' min':''));break}}
+        if(!pick){nu.hidden=true;return}}
+      var body=pick.lastElementChild.cloneNode(true),bt=body.querySelector('b'),title,rest;
+      if(bt){title=bt.textContent.replace(/:$/,'');bt.remove();rest=body.textContent.trim()}else{var tx=body.textContent.trim(),c=tx.search(/[:;.]/);title=c>0&&c<60?tx.slice(0,c):tx;rest=c>0&&c<60?tx.slice(c+1).trim():''}
+      nu.innerHTML='<small></small><b></b><span></span>';
+      nu.querySelector('small').textContent=lbl+' · '+pick.querySelector('.hh').textContent;
+      nu.querySelector('b').textContent=title;nu.querySelector('span').textContent=rest;nu.querySelector('span').hidden=!rest;
+      nu.hidden=false;
+    });
+    var n2=nowD(),ti=Math.floor((new Date(n2.getFullYear(),n2.getMonth(),n2.getDate())-start)/864e5);
+    [].forEach.call(document.querySelectorAll('#dayList .day'),function(b,i){
+      b.classList.toggle('today',i===ti);var bd=b.querySelector('.badge');
+      if(i===ti&&!bd){bd=document.createElement('span');bd.className='badge';bd.textContent='Today';var go=b.querySelector('.go');b.insertBefore(bd,go);if(go)go.hidden=true}
+      if(i!==ti&&bd){bd.remove();var g=b.querySelector('.go');if(g)g.hidden=false}
+    });
+  }
+  [].forEach.call(document.querySelectorAll('#dayList .day'),function(b){
+    var db=b.querySelector('.d b');if(db){var m=db.textContent.match(/(\d+)\s*$/);if(m)db.textContent=m[1]}
+    if(/Rest/i.test(b.textContent))b.classList.add('rest');
+  });
+  tick();setInterval(tick,60000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)tick()});
 })();
 </script>
 </body>
