@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Disney 2027//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Disney 2027
+BEGIN:VEVENT
+UID:topolinos@disney2027
+DTSTAMP:20261205T150000Z
+DTSTART:20270129T132500Z
+DTEND:20270129T150000Z
+SUMMARY:Breakfast: Topolino's Terrace
+LOCATION:Topolino's Terrace\, Disney's Riviera Resort
+DESCRIPTION:Three separate reservations: two tables of 4 at 8:25 AM and on
+ e table of 4 at 8:55 AM. Walk over from Caribbean Beach. Cancel at least 
+ 2 hours ahead to avoid the $10-per-person fee.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Breakfast: Topolino's Terrace
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

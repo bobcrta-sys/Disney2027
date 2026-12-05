@@ -1,0 +1,82 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Disney 2027//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Disney 2027 reservations
+BEGIN:VEVENT
+UID:sebastians@disney2027
+DTSTAMP:20261205T150000Z
+DTSTART:20270127T214500Z
+DTEND:20270127T230000Z
+SUMMARY:Dinner: Sebastian's Bistro
+LOCATION:Sebastian's Bistro\, Disney's Caribbean Beach Resort
+DESCRIPTION:Two tables: 4:45 PM (2) and 4:55 PM (8). Arrive 10–15 minute
+ s early. Cancel at least 2 hours ahead to avoid the $10-per-person fee.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Dinner: Sebastian's Bistro
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:beak-barrel@disney2027
+DTSTAMP:20261205T150000Z
+DTSTART:20270128T171500Z
+DTEND:20270128T181500Z
+SUMMARY:Lunch: The Beak and Barrel
+LOCATION:The Beak and Barrel\, Adventureland\, Magic Kingdom
+DESCRIPTION:Two tables: 12:15 PM (2) and 12:20 PM (8). Be on time. Cancel 
+ at least 2 hours ahead to avoid the $10-per-person fee.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lunch: The Beak and Barrel
+TRIGGER:-PT45M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:topolinos@disney2027
+DTSTAMP:20261205T150000Z
+DTSTART:20270129T132500Z
+DTEND:20270129T150000Z
+SUMMARY:Breakfast: Topolino's Terrace
+LOCATION:Topolino's Terrace\, Disney's Riviera Resort
+DESCRIPTION:Three separate reservations: two tables of 4 at 8:25 AM and on
+ e table of 4 at 8:55 AM. Walk over from Caribbean Beach. Cancel at least 
+ 2 hours ahead to avoid the $10-per-person fee.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Breakfast: Topolino's Terrace
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ogas-cantina@disney2027
+DTSTAMP:20261205T150000Z
+DTSTART:20270129T223000Z
+DTEND:20270129T231500Z
+SUMMARY:Oga's Cantina
+LOCATION:Oga's Cantina\, Galaxy's Edge\, Hollywood Studios
+DESCRIPTION:5:30 PM\, 10 guests (two bookings). About 45 minutes\, mostly 
+ standing. Then quick service in Galaxy's Edge.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oga's Cantina
+TRIGGER:-PT45M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:raglan-road@disney2027
+DTSTAMP:20261205T150000Z
+DTSTART:20270131T220000Z
+DTEND:20270131T233000Z
+SUMMARY:Dinner: Raglan Road
+LOCATION:Raglan Road Irish Pub\, Disney Springs
+DESCRIPTION:5:00 PM. Cancel by 3:00 PM to avoid the $10-per-person fee.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Dinner: Raglan Road
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

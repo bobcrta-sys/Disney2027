@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Disney 2027//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Disney 2027
+BEGIN:VEVENT
+UID:sebastians@disney2027
+DTSTAMP:20261205T150000Z
+DTSTART:20270127T214500Z
+DTEND:20270127T230000Z
+SUMMARY:Dinner: Sebastian's Bistro
+LOCATION:Sebastian's Bistro\, Disney's Caribbean Beach Resort
+DESCRIPTION:Two tables: 4:45 PM (2) and 4:55 PM (8). Arrive 10–15 minute
+ s early. Cancel at least 2 hours ahead to avoid the $10-per-person fee.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Dinner: Sebastian's Bistro
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
