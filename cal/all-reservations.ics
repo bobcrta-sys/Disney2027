@@ -20,17 +20,18 @@ TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:beak-barrel@disney2027
-DTSTAMP:20261205T150000Z
-DTSTART:20270128T171500Z
-DTEND:20270128T181500Z
-SUMMARY:Lunch: The Beak and Barrel
-LOCATION:The Beak and Barrel\, Adventureland\, Magic Kingdom
-DESCRIPTION:Two tables: 12:15 PM (2) and 12:20 PM (8). Be on time. Cancel 
- at least 2 hours ahead to avoid the $10-per-person fee.
+UID:diamond-horseshoe@disney2027
+DTSTAMP:20261206T220000Z
+DTSTART:20270128T181000Z
+DTEND:20270128T191000Z
+SUMMARY:Lunch: The Diamond Horseshoe
+LOCATION:The Diamond Horseshoe\, Liberty Square\, Magic Kingdom
+DESCRIPTION:Two bookings at 1:10 PM: Robert's for 6 (#356340019250) and K
+ elly's for 4 (#356340022108). Cancel at least 2 hours ahead to avoid the 
+ $10-per-person fee.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Lunch: The Beak and Barrel
+DESCRIPTION:Lunch: The Diamond Horseshoe
 TRIGGER:-PT45M
 END:VALARM
 END:VEVENT

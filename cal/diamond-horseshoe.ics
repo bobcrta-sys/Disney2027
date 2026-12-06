@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Disney 2027//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Disney 2027
+BEGIN:VEVENT
+UID:diamond-horseshoe@disney2027
+DTSTAMP:20261206T220000Z
+DTSTART:20270128T181000Z
+DTEND:20270128T191000Z
+SUMMARY:Lunch: The Diamond Horseshoe
+LOCATION:The Diamond Horseshoe\, Liberty Square\, Magic Kingdom
+DESCRIPTION:Two bookings at 1:10 PM: Robert's for 6 (#356340019250) and K
+ elly's for 4 (#356340022108). Cancel at least 2 hours ahead to avoid the 
+ $10-per-person fee.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lunch: The Diamond Horseshoe
+TRIGGER:-PT45M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

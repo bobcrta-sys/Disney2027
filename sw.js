@@ -1,7 +1,7 @@
 // Keeps the trip plan available with no signal in the parks.
 // Pages: try the network first, fall back to the saved copy.
 // Icons and other files: use the saved copy, refresh it in the background.
-var CACHE = 'disney2027-v1';
+var CACHE = 'disney2027-v2';
 var CORE = ['./', './index.html', './manifest.webmanifest', './favicon.png', './apple-touch-icon.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (e) {
