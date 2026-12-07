@@ -137,6 +137,14 @@ details.fold[open]>summary::after{transform:rotate(-135deg)}
 .lwbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0 8px}.lwbar button{min-width:0;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:12px;padding:7px 4px;font:600 13px/1.2 Inter,sans-serif;cursor:pointer;text-align:center}.lwbar button[aria-pressed=true]{background:var(--navy);color:var(--cream);border-color:var(--navy)}
 .lwopts{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:13.5px;color:var(--muted)}.lwopts select{font:600 13px Inter,sans-serif;border:1px solid var(--line);border-radius:8px;padding:3px 6px;background:#fff;color:var(--navy)}.lwopts input{accent-color:#C9A227}
 .lwsum{font-size:13px;color:var(--muted);margin-bottom:4px}
+.lwview{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}.lwview button{border:0;background:none;color:var(--navy);font:600 13px Inter,sans-serif;padding:7px 16px;min-height:34px;cursor:pointer}.lwview button[aria-pressed=true]{background:var(--navy);color:var(--cream)}
+#lwMapBox{padding:0;overflow:hidden}.lwmw{position:relative}#lwMap{height:min(62vh,540px);min-height:340px;background:#ECE8DC}#lwMapBox .pkb{padding:10px 14px 12px}
+.lwpin span{display:flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 5px;border-radius:14px;font:700 12px/1 Inter,sans-serif;color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);transform:translate(-50%,-50%);white-space:nowrap}
+.lwpin .lo{background:#1F5F3A}.lwpin .mid{background:#C9A227;color:#1A1F2E}.lwpin .hi{background:#9A3412}.lwpin .down{background:#8A8F9C;min-width:24px;height:24px;font-size:11px}.lwpin .open{background:#0E1B3D;min-width:14px;height:14px;padding:0}
+.lwpin .me{background:#2563EB;min-width:18px;height:18px;padding:0;border-width:3px;box-shadow:0 0 0 6px rgba(37,99,235,.25)}
+.lwfind{position:absolute;right:10px;bottom:22px;z-index:500;border:1px solid var(--line);background:#fff;color:var(--navy);font:600 13px Inter,sans-serif;border-radius:999px;padding:9px 14px;box-shadow:0 1px 5px rgba(0,0,0,.2);cursor:pointer}
+.lwleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--muted);margin-bottom:4px}.lwleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.leaflet-popup-content{font:13.5px/1.4 Inter,sans-serif;margin:10px 12px}.leaflet-popup-content b{color:var(--navy)}
 .ccgrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
 .cc{border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px 2px;text-align:center;font:inherit;color:var(--navy);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
 .cc small{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--brown);font-weight:700}.cc b{font-family:Cinzel,Georgia,serif;font-size:16px}.cc span{font-size:11.5px;font-weight:700}.cc i{font-style:normal;font-size:9.5px;color:var(--muted);white-space:nowrap}
@@ -401,8 +409,9 @@ body.inner .bar{height:3px}
 <h2>Live Waits</h2>
 <p class="sub">Posted wait times at every park, updated every minute. Times are Disney's posted waits.</p>
 <div class="lwbar" role="tablist" aria-label="Park"><button type="button" data-p="mk" aria-pressed="true">Magic Kingdom</button><button type="button" data-p="epcot">EPCOT</button><button type="button" data-p="hs">Hollywood Studios</button><button type="button" data-p="ak">Animal Kingdom</button></div>
-<div class="lwopts"><label><input type="checkbox" id="lwKids"> Only rides the little ones can ride (38")</label><label>Sort <select id="lwSort"><option value="wait">Shortest wait</option><option value="az">A–Z</option></select></label></div>
+<div class="lwopts"><span class="lwview" role="group" aria-label="View"><button type="button" data-v="list" aria-pressed="true">List</button><button type="button" data-v="map" aria-pressed="false">Map</button></span><label><input type="checkbox" id="lwKids"> Only rides the little ones can ride (38")</label><label id="lwSortL">Sort <select id="lwSort"><option value="wait">Shortest wait</option><option value="az">A–Z</option></select></label></div>
 <div class="card pk" id="lwBox"><div class="pkb"><span class="pkmuted">Loading…</span></div></div>
+<div class="card pk" id="lwMapBox" hidden><div class="lwmw"><div id="lwMap" aria-label="Map of ride wait times"></div><button type="button" class="lwfind" id="lwFind">Where am I?</button></div><div class="pkb"><span class="pkmuted">Loading map…</span></div></div>
 </section>
 <section data-tab="Heights">
 <h2>Ride Height Requirements</h2>
@@ -414,7 +423,7 @@ body.inner .bar{height:3px}
 </main>
 <div id="more" role="menu"></div>
 <nav id="bnav" aria-label="Sections"></nav>
-<footer>Updated Dec 5, 2026</footer>
+<footer>Updated Dec 7, 2026</footer>
 <script>
 (function(){
   var sections=[].slice.call(document.querySelectorAll('main section'));
@@ -689,6 +698,7 @@ document.querySelectorAll('.groc input').forEach(function(b,i){b.checked=!!s[i];
   function lwRender(){
     var b=document.getElementById('lwBox');if(!b)return;
     [].forEach.call(document.querySelectorAll('.lwbar button'),function(x){x.setAttribute('aria-pressed',x.dataset.p===lwPark)});
+    if(lwView==='map'){mapRender();return}
     get('/parks/'+lwPark+'/waits',60000).then(function(w){
       var kids=document.getElementById('lwKids').checked,sort=document.getElementById('lwSort').value;
       var rides=(w.rides||[]).filter(function(r){return r.type==='ride'&&/^(OPERATING|DOWN|CLOSED|REFURBISHMENT)$/.test(r.status)&&!(r.status==='OPERATING'&&r.wait_minutes==null&&/castle|splash|smellephants|vehicles/i.test(r.name))});
@@ -706,6 +716,100 @@ document.querySelectorAll('.groc input').forEach(function(b,i){b.checked=!!s[i];
   }
   [].forEach.call(document.querySelectorAll('.lwbar button'),function(x){x.onclick=function(){lwPark=x.dataset.p;try{localStorage.setItem('dz27-lw',lwPark)}catch(e){}document.getElementById('lwBox').querySelector('.pkb').innerHTML='<span class="pkmuted">Loading…</span>';lwRender()}});
   var lk=document.getElementById('lwKids'),ls=document.getElementById('lwSort');if(lk)lk.onchange=lwRender;if(ls)ls.onchange=lwRender;
+
+  // ---- Live Waits map view: ride locations from ThemeParks.wiki, waits from Parky (ThemeParks.wiki as backup)
+  var lwView='list';try{lwView=localStorage.getItem('dz27-lwv')==='map'?'map':'list'}catch(e){}
+  var TW='https://api.themeparks.wiki/v1/entity/',TWID={mk:'75ea578a-adc8-4116-a54d-dccb60765ef9',epcot:'47f90d2c-e191-4239-a466-5892ef59a88b',hs:'288747d1-8b4f-4a64-867e-ea7c9b27bad8',ak:'1c84a229-8862-4648-9c71-378ddd2c7693'};
+  var LF=null,lmap=null,lmPark=null,marks={},pinCache={},twLive={},meMark=null;
+  function loadLeaflet(){
+    if(LF)return LF;
+    LF=new Promise(function(ok,no){
+      var c=document.createElement('link');c.rel='stylesheet';c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(c);
+      var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';s.onload=function(){ok(window.L)};s.onerror=function(){LF=null;no(new Error('leaflet'))};document.head.appendChild(s);
+    });
+    return LF;
+  }
+  function jget(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+  function pinsFor(p){
+    if(pinCache[p])return pinCache[p];
+    pinCache[p]=jget(TW+TWID[p]+'/children').then(function(j){
+      return (j.children||[]).filter(function(c){return c.entityType==='ATTRACTION'&&c.location&&c.location.latitude&&c.location.longitude});
+    }).catch(function(e){pinCache[p]=null;throw e});
+    return pinCache[p];
+  }
+  function twLiveFor(p){
+    var c=twLive[p];if(c&&Date.now()-c.t<60000)return Promise.resolve(c.v);
+    return jget(TW+TWID[p]+'/live').then(function(v){twLive[p]={t:Date.now(),v:v};return v}).catch(function(){return null});
+  }
+  function norm(n){return String(n||'').toLowerCase().replace(/[™®©]/g,'').replace(/[‘’']/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').replace(/\b(the|a|an|disneys)\b/g,' ').replace(/\s+/g,' ').trim()}
+  function matchRide(name,rides){
+    var n=norm(name),best=null;
+    for(var i=0;i<rides.length;i++){var m=norm(rides[i].name);if(m===n)return rides[i];
+      var a=m.length<n.length?m:n,b=m.length<n.length?n:m;if(a.length>=6&&b.indexOf(a)>=0&&!best)best=rides[i]}
+    return best;
+  }
+  function syncView(){
+    [].forEach.call(document.querySelectorAll('.lwview button'),function(x){x.setAttribute('aria-pressed',String(x.dataset.v===lwView))});
+    var lb=document.getElementById('lwBox'),mb=document.getElementById('lwMapBox'),sl=document.getElementById('lwSortL');
+    if(lb)lb.hidden=lwView==='map';if(mb)mb.hidden=lwView!=='map';if(sl)sl.hidden=lwView==='map';
+  }
+  [].forEach.call(document.querySelectorAll('.lwview button'),function(x){x.onclick=function(){lwView=x.dataset.v;try{localStorage.setItem('dz27-lwv',lwView)}catch(e){}syncView();lwRender()}});
+  syncView();
+  function mapRender(){
+    var box=document.getElementById('lwMapBox');if(!box)return;var note=box.querySelector('.pkb'),p=lwPark;
+    if(!lmap||lmPark!==p)note.innerHTML='<span class="pkmuted">Loading map…</span>';
+    Promise.all([loadLeaflet(),pinsFor(p),get('/parks/'+p+'/waits',60000).catch(function(){return null}),twLiveFor(p)]).then(function(a){
+      if(p!==lwPark||lwView!=='map')return;
+      var L=a[0],pins=a[1],w=a[2],tl=a[3];
+      if(!lmap){
+        lmap=L.map('lwMap',{zoomControl:true,zoomSnap:0.25});
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(lmap);
+      }
+      lmap.invalidateSize();
+      if(lmPark!==p){Object.keys(marks).forEach(function(k){lmap.removeLayer(marks[k])});marks={};}
+      var pr=(w&&w.data_status==='live'&&w.rides)?w.rides.filter(function(r){return r.type==='ride'}):[];
+      var tById={};((tl&&tl.liveData)||[]).forEach(function(x){tById[x.id]=x});
+      var kids=document.getElementById('lwKids').checked,seen={},counts={up:0,down:0},bounds=[];
+      pins.forEach(function(c){
+        var r=matchRide(c.name,pr),t=tById[c.id];
+        var name=r?r.name:c.name,status=r?r.status:(t&&t.status)||null;
+        var wait=r?r.wait_minutes:(t&&t.queue&&t.queue.STANDBY&&t.queue.STANDBY.waitTime);
+        if(!status)return;                                  // not running today / no data
+        if(kids&&minH(name)>38)return;
+        var ll=c.location;bounds.push([ll.latitude,ll.longitude]);seen[c.id]=1;
+        var cls,label;
+        if(status==='OPERATING'){counts.up++;if(wait!=null){cls=wait>=60?'hi':wait>=30?'mid':'lo';label=String(wait)}else{cls='open';label=''}}
+        else{counts.down++;cls='down';label='✕'}
+        var val=status==='OPERATING'?(wait!=null?wait+' min wait':'Open, no posted wait'):status==='DOWN'?'Temporarily down':status==='REFURBISHMENT'?'Closed for refurbishment':'Closed';
+        var h=minH(name),extra=[];if(h)extra.push(h+'" min height');if(r&&r.single_rider_available)extra.push('Single Rider');if(r&&r.lightning_lane&&r.lightning_lane.return_start)extra.push('LL return '+tm(r.lightning_lane.return_start));
+        var html='<b>'+esc(name)+'</b><br>'+esc(val)+(extra.length?'<br><span style="color:#5A6072">'+esc(extra.join(' · '))+'</span>':'');
+        var icon=L.divIcon({className:'lwpin',html:'<span class="'+cls+'">'+esc(label)+'</span>',iconSize:null});
+        var z=status!=='OPERATING'?-500:wait==null?-200:500-Math.min(wait,400);
+        var m=marks[c.id];
+        if(m){m.setIcon(icon);m.setZIndexOffset(z);m.setPopupContent(html)}
+        else{m=L.marker([ll.latitude,ll.longitude],{icon:icon,zIndexOffset:z,title:name,keyboard:true}).bindPopup(html).addTo(lmap);marks[c.id]=m}
+      });
+      Object.keys(marks).forEach(function(k){if(!seen[k]){lmap.removeLayer(marks[k]);delete marks[k]}});
+      if(lmPark!==p){if(bounds.length)lmap.fitBounds(bounds,{padding:[24,24],maxZoom:18.5});else lmap.setView([TWC[p][0],TWC[p][1]],16);lmPark=p}
+      var src=pr.length?credit(w):'';
+      note.innerHTML='<div class="lwleg"><span><i style="background:#1F5F3A"></i>Under 30</span><span><i style="background:#C9A227"></i>30–59</span><span><i style="background:#9A3412"></i>60+</span><span><i style="background:#0E1B3D"></i>Open, no wait</span><span><i style="background:#8A8F9C"></i>Down/closed</span></div>'
+        +(bounds.length?'<div class="lwsum">'+counts.up+' open'+(counts.down?' · '+counts.down+' down or closed':'')+' · tap a pin for details</div>':'<span class="pkmuted">No ride data right now'+(pr.length?'':' (park may be closed)')+'.</span>')
+        +'<p class="hnote">Updated '+tm(new Date().toISOString())+'. Numbers are posted waits in minutes.</p>'+src
+        +' <a class="pkcredit" href="https://themeparks.wiki/" target="_blank" rel="noopener">Ride locations'+(pr.length?'':' and waits')+' from ThemeParks.wiki ↗</a>';
+    }).catch(function(){note.innerHTML='<span class="pkmuted">Couldn’t load the map right now. Switch to List for wait times.</span>'});
+  }
+  var TWC={mk:[28.4177,-81.5812],epcot:[28.3747,-81.5494],hs:[28.3575,-81.5583],ak:[28.3553,-81.5901]};
+  var fb=document.getElementById('lwFind');
+  if(fb)fb.onclick=function(){
+    if(!navigator.geolocation||!lmap){fb.textContent='Location not available';return}
+    fb.textContent='Finding you…';
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var L=window.L,at=[pos.coords.latitude,pos.coords.longitude];
+      var icon=L.divIcon({className:'lwpin',html:'<span class="me"></span>',iconSize:null});
+      if(meMark)meMark.setLatLng(at);else meMark=L.marker(at,{icon:icon,zIndexOffset:1000,interactive:false}).addTo(lmap);
+      lmap.setView(at,Math.max(lmap.getZoom(),17));fb.textContent='Where am I?';
+    },function(){fb.textContent='Location blocked';setTimeout(function(){fb.textContent='Where am I?'},3000)},{enableHighAccuracy:true,timeout:15000,maximumAge:30000});
+  };
 
   // ---- Crowd calendar strip on the Overview
   function crowdStrip(sec){
