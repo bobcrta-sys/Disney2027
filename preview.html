@@ -764,7 +764,7 @@ document.querySelectorAll('.groc input').forEach(function(b,i){b.checked=!!s[i];
       var L=a[0],pins=a[1],w=a[2],tl=a[3];
       if(!lmap){
         lmap=L.map('lwMap',{zoomControl:true,zoomSnap:0.25});
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:20,subdomains:'abcd',attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(lmap);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(lmap);
       }
       lmap.invalidateSize();
       if(lmPark!==p){Object.keys(marks).forEach(function(k){lmap.removeLayer(marks[k])});marks={};}
@@ -791,7 +791,7 @@ document.querySelectorAll('.groc input').forEach(function(b,i){b.checked=!!s[i];
         else{m=L.marker([ll.latitude,ll.longitude],{icon:icon,zIndexOffset:z,title:name,keyboard:true}).bindPopup(html).addTo(lmap);marks[c.id]=m}
       });
       Object.keys(marks).forEach(function(k){if(!seen[k]){lmap.removeLayer(marks[k]);delete marks[k]}});
-      if(lmPark!==p){if(bounds.length)lmap.fitBounds(bounds,{padding:[24,24],maxZoom:18});else lmap.setView([TWC[p][0],TWC[p][1]],16);lmPark=p}
+      if(lmPark!==p){if(bounds.length)lmap.fitBounds(bounds,{padding:[24,24],maxZoom:18.5});else lmap.setView([TWC[p][0],TWC[p][1]],16);lmPark=p}
       var src=pr.length?credit(w):'';
       note.innerHTML='<div class="lwleg"><span><i style="background:#1F5F3A"></i>Under 30</span><span><i style="background:#C9A227"></i>30–59</span><span><i style="background:#9A3412"></i>60+</span><span><i style="background:#0E1B3D"></i>Open, no wait</span><span><i style="background:#8A8F9C"></i>Down/closed</span></div>'
         +(bounds.length?'<div class="lwsum">'+counts.up+' open'+(counts.down?' · '+counts.down+' down or closed':'')+' · tap a pin for details</div>':'<span class="pkmuted">No ride data right now'+(pr.length?'':' (park may be closed)')+'.</span>')
