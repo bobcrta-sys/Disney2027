@@ -204,6 +204,17 @@ body.inner .bar{height:3px}
 .tdpill.done{background:#E3F1E7;color:var(--green)}
 .tdhide .tdrow.done{display:none}
 .tdhide .card.alldone{display:none}
+.tdsplash{position:fixed;inset:0;z-index:1000;background:rgba(14,27,61,.72);display:flex;align-items:center;justify-content:center;padding:16px;padding-top:calc(16px + env(safe-area-inset-top));animation:tdfade .25s ease}
+.tdsplash .box{background:var(--cream);border-radius:18px;max-width:460px;width:100%;max-height:85vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.tdsplash .hd{background:var(--navy);color:var(--cream);padding:18px 18px 14px;position:relative}
+.tdsplash .hd h2{color:var(--cream);font-size:22px;margin:2px 0 4px}
+.tdsplash .hd p{margin:0;font-size:13px;color:#DCE3F2}
+.tdsplash .x{position:absolute;top:10px;right:10px;background:none;border:0;color:var(--cream);font-size:26px;line-height:1;cursor:pointer;padding:6px 10px}
+.tdsplash .bd{overflow:auto;padding:4px 16px 8px}
+.tdsplash .bd h4{margin:12px 0 0;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--brown)}
+.tdsplash .ft{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff}
+.tdsplash .ft .btn{margin:0;border:0;cursor:pointer;font:600 14px Inter,sans-serif}
+@keyframes tdfade{from{opacity:0}to{opacity:1}}
 </style>
 </head>
 <body>
@@ -1007,6 +1018,39 @@ document.querySelectorAll('.groc input').forEach(function(b,i){b.checked=!!s[i];
   try{hide.checked=localStorage.getItem('dz27-tdhide')==='1'}catch(e){}
   function apply(){list.classList.toggle('tdhide',hide.checked);try{localStorage.setItem('dz27-tdhide',hide.checked?'1':'0')}catch(e){}}
   hide.addEventListener('change',apply); apply();
+  // Splash: open items pop up the first time the site is opened in a visit.
+  // Skipped during the trip, when a link opens a specific tab, or after "Don't show again".
+  function splash(d,left,done,all){
+    try{
+      if(!left||sessionStorage.getItem('dz27-splash')||localStorage.getItem('dz27-nosplash')===(d.updated||'1'))return;
+      sessionStorage.setItem('dz27-splash','1');
+    }catch(e){return}
+    if(location.hash&&location.hash!=='#Overview')return;
+    var idx=Math.floor((new Date().setHours(0,0,0,0)-new Date(2027,0,27))/864e5); if(idx>=0)return;
+    var body='';
+    (d.groups||[]).forEach(function(g){
+      var rows='';
+      (g.tasks||[]).forEach(function(x){ if(x.status==='done')return; var st=LBL[x.status]?x.status:'todo';
+        var meta=[x.owner,x.due].filter(Boolean).map(esc).join(' · ');
+        rows+='<div class="tdrow '+st+'"><span class="tdpill '+st+'">'+LBL[st]+'</span><span><b>'+esc(x.task)+'</b>'+(meta?'<small>'+meta+'</small>':'')+'</span></div>';});
+      if(rows) body+='<h4>'+esc(g.name)+'</h4>'+rows;
+    });
+    var el=document.createElement('div'); el.className='tdsplash'; el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-labelledby','tdsT');
+    el.innerHTML='<div class="box"><div class="hd"><button type="button" class="x" aria-label="Close">×</button><div class="kicker">Before we go</div><h2 id="tdsT">Still to do</h2><p>'+left+' open · '+done+' of '+all+' done</p><div class="tdbar"><i style="width:'+Math.round(done/all*100)+'%"></i></div></div><div class="bd">'+body+'</div><div class="ft"><button type="button" class="linkbtn" data-a="never">Don\'t show again</button><span style="display:flex;gap:8px"><button type="button" class="btn" data-a="list">Full list</button><button type="button" class="btn gold" data-a="close">Got it</button></span></div></div>';
+    function close(){el.remove();document.removeEventListener('keydown',onKey);document.body.style.overflow=''}
+    function onKey(e){if(e.key==='Escape')close()}
+    el.addEventListener('click',function(e){
+      var a=e.target.closest('[data-a],.x'); if(e.target===el){close();return} if(!a)return;
+      var k=a.dataset.a;
+      if(k==='never'){try{localStorage.setItem('dz27-nosplash',d.updated||'1')}catch(x){}}
+      if(k==='list'){var b=document.querySelector('#tabs [data-tab="To-Do"]'); if(b)b.click()}
+      close();
+    });
+    document.addEventListener('keydown',onKey);
+    document.body.style.overflow='hidden';
+    document.body.appendChild(el);
+    el.querySelector('[data-a="close"]').focus();
+  }
   fetch('tasks.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(d){
     var all=0,done=0,html='';
     (d.groups||[]).forEach(function(g){
@@ -1024,6 +1068,7 @@ document.querySelectorAll('.groc input').forEach(function(b,i){b.checked=!!s[i];
     document.getElementById('tdBar').style.width=(all?Math.round(done/all*100):0)+'%';
     var ov=document.getElementById('tdOv'); if(ov) ov.textContent=left?left+' things left to book or decide':'Everything is done!';
     if(d.updated) document.getElementById('tdUpd').textContent='List updated '+d.updated+'.';
+    splash(d,left,done,all);
   }).catch(function(){
     document.getElementById('tdSum').textContent='To-do list';
     list.innerHTML='<div class="card"><p class="hnote" style="margin:0">The list couldn\'t load. Check your connection and reopen this tab.</p></div>';
