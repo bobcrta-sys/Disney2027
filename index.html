@@ -189,6 +189,21 @@ body.inner .bar{height:3px}
 .bk{display:flex;gap:10px;align-items:center;padding:9px 2px;border-top:1px solid var(--line);cursor:pointer}.bk input{width:22px;height:22px;accent-color:var(--green);flex:0 0 auto;margin:0}.bk b{display:block;font-size:14.5px;color:var(--navy)}.bk small{display:block;font-size:12px;color:var(--muted)}.bk:has(input:checked) b{color:var(--green);text-decoration:line-through;text-decoration-color:rgba(31,95,58,.45)}
 .linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--navy);text-decoration:underline;cursor:pointer}
 .bknone{margin:4px 0 2px;padding:9px 2px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+
+/* To-Do */
+.tdtop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tdbar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 2px}
+.tdbar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s}
+.tdrow{display:flex;gap:10px;align-items:flex-start;padding:9px 2px;border-top:1px solid var(--line)}
+.tdrow b{display:block;font-size:14.5px;font-weight:600;color:var(--navy)}
+.tdrow small{display:block;font-size:12px;color:var(--muted)}
+.tdrow.done b{color:var(--muted);text-decoration:line-through;font-weight:500}
+.tdpill{flex:0 0 auto;font-size:10.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;border-radius:99px;padding:3px 8px;margin-top:1px;min-width:62px;text-align:center}
+.tdpill.todo{background:#FDECE4;color:var(--rust)}
+.tdpill.doing{background:#FFF3CF;color:var(--brown)}
+.tdpill.done{background:#E3F1E7;color:var(--green)}
+.tdhide .tdrow.done{display:none}
+.tdhide .card.alldone{display:none}
 </style>
 </head>
 <body>
@@ -214,6 +229,7 @@ body.inner .bar{height:3px}
 <div class="fact"><small>Hotel</small><b>Caribbean Beach</b></div>
 </div>
 <div class="card navy bkcta"><h3>Pass booking · Wed, Jan 20 at 7 AM</h3><p>Single Passes first, then Multi Pass day by day. The cheat sheet has the order and target times.</p><div class="bkbtns"><button type="button" class="btn gold" data-go="Booking Day">Open the cheat sheet</button><a class="btn ghost" href="cal/pass-booking.ics"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M12 13v5M9.5 15.5h5"/></svg>Set a 6:45 AM reminder</a></div></div>
+<div class="card"><div class="tdtop"><div><h3>Trip to-do list</h3><p class="hnote" style="margin-top:2px" id="tdOv">What's left to book and decide</p></div><button type="button" class="btn" style="margin-top:0;border:0;cursor:pointer;font:600 14px Inter,sans-serif" data-go="To-Do">Open the list</button></div></div>
 <div class="tip">Park hours are from Disney's posted schedule as of Dec 1, 2026 and can still change. Check the My Disney Experience app the week before.</div>
 </section>
 
@@ -303,6 +319,14 @@ body.inner .bar{height:3px}
 <div class="card"><h3>Morning</h3><ul><li>Breakfast at the resort; check out by 11 AM in the app</li><li>Leave for the airport by about 10:30 AM</li></ul></div>
 <div class="card"><h3>Afternoon</h3><ul><li>Fly home</li></ul></div>
 <div class="tip">Allow extra time to get to the airport.</div>
+</section>
+
+<section data-tab="To-Do">
+<h2>Trip To-Do List</h2>
+<p class="sub">What's left to book and decide, and who has it.</p>
+<div class="card navy"><div class="tdtop"><h3 id="tdSum">Loading…</h3><label style="font-size:13px;color:#DCE3F2"><input type="checkbox" id="tdHide"> Hide finished</label></div><div class="tdbar"><i id="tdBar" style="width:0"></i></div></div>
+<div id="tdList"></div>
+<p class="hnote" id="tdUpd"></p>
 </section>
 
 <section data-tab="Dining">
@@ -423,7 +447,7 @@ body.inner .bar{height:3px}
 </main>
 <div id="more" role="menu"></div>
 <nav id="bnav" aria-label="Sections"></nav>
-<footer>Updated Dec 7, 2026</footer>
+<footer>Updated Dec 8, 2026</footer>
 <script>
 (function(){
   var sections=[].slice.call(document.querySelectorAll('main section'));
@@ -477,7 +501,7 @@ document.querySelectorAll('.groc input').forEach(function(b,i){b.checked=!!s[i];
   var go=function(n){var b=tabsBtn(n); if(b) b.click(); more.classList.remove('on')};
   var IC={"clock": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/></svg>", "home": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 11 12 4l8 7\"/><path d=\"M6 10v9h4v-5h4v5h4v-9\"/></svg>", "cal": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4\" y=\"5.5\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M4 10h16M8.5 3.5v4M15.5 3.5v4\"/></svg>", "dine": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 3v7a2 2 0 0 0 2 2v9M11 3v7a2 2 0 0 1-2 2M9 3v6\"/><path d=\"M17 21V3c-2 1.5-3 4-3 7s1 4 3 4\"/></svg>", "hotel": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 21V9l8-5 8 5v12\"/><path d=\"M9 21v-5h6v5M8 11h.01M12 11h.01M16 11h.01\"/></svg>", "menu": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 7h16M4 12h16M4 17h16\"/></svg>", "bolt": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M13 3 5 14h6l-1 7 8-11h-6z\"/></svg>", "check": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><path d=\"m8 12 3 3 5-6\"/></svg>", "ruler": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 17 17 3l4 4L7 21z\"/><path d=\"m7 13 2 2M10 10l2 2M13 7l2 2\"/></svg>"};
   var items=[['Today',IC.home,'TODAY'],['Days',IC.cal,'Days'],['Resort',IC.hotel,'Resort'],['Waits',IC.clock,'Live Waits'],['More',IC.menu,'MORE']];
-  var moreItems=[['Booking Day',IC.check],['Multi & Single Pass',IC.bolt],['Dining',IC.dine],['Heights',IC.ruler],['Groceries',IC.check]];
+  var moreItems=[['To-Do',IC.check],['Booking Day',IC.check],['Multi & Single Pass',IC.bolt],['Dining',IC.dine],['Heights',IC.ruler],['Groceries',IC.check]];
   var lastDay='Day 1';
   var start=new Date(2027,0,27),now=new Date(),idx=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-start)/864e5);
   if(idx>=0&&idx<8) lastDay='Day '+(idx+1);
@@ -973,6 +997,37 @@ document.querySelectorAll('.groc input').forEach(function(b,i){b.checked=!!s[i];
   boxes.forEach(function(b){b.checked=g(b.dataset.k);b.onchange=function(){p(b.dataset.k,b.checked);count()}});count();
   var r=document.getElementById('bkreset');if(r)r.onclick=function(){if(!confirm('Clear all ticks on this phone?'))return;boxes.forEach(function(b){b.checked=false;p(b.dataset.k,false)});count()};
   [].forEach.call(document.querySelectorAll('[data-go]'),function(b){b.onclick=function(){var t=document.querySelector('#tabs [data-tab="'+b.dataset.go+'"]');if(t)t.click()}});
+})();
+</script>
+<script>
+(function(){
+  var LBL={todo:'To do',doing:'Doing',done:'Done'};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var list=document.getElementById('tdList'),hide=document.getElementById('tdHide');
+  try{hide.checked=localStorage.getItem('dz27-tdhide')==='1'}catch(e){}
+  function apply(){list.classList.toggle('tdhide',hide.checked);try{localStorage.setItem('dz27-tdhide',hide.checked?'1':'0')}catch(e){}}
+  hide.addEventListener('change',apply); apply();
+  fetch('tasks.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(d){
+    var all=0,done=0,html='';
+    (d.groups||[]).forEach(function(g){
+      var rows='',open=0;
+      (g.tasks||[]).forEach(function(x){
+        var st=LBL[x.status]?x.status:'todo'; all++; if(st==='done')done++; else open++;
+        var meta=[x.owner,x.due].filter(Boolean).map(esc).join(' · ');
+        rows+='<div class="tdrow '+st+'"><span class="tdpill '+st+'">'+LBL[st]+'</span><span><b>'+esc(x.task)+'</b>'+(meta?'<small>'+meta+'</small>':'')+(x.note?'<small>'+esc(x.note)+'</small>':'')+'</span></div>';
+      });
+      html+='<div class="card'+(open?'':' alldone')+'"><h3>'+esc(g.name)+'</h3>'+rows+'</div>';
+    });
+    list.innerHTML=html;
+    var left=all-done;
+    document.getElementById('tdSum').textContent=done+' of '+all+' done · '+left+' to go';
+    document.getElementById('tdBar').style.width=(all?Math.round(done/all*100):0)+'%';
+    var ov=document.getElementById('tdOv'); if(ov) ov.textContent=left?left+' things left to book or decide':'Everything is done!';
+    if(d.updated) document.getElementById('tdUpd').textContent='List updated '+d.updated+'.';
+  }).catch(function(){
+    document.getElementById('tdSum').textContent='To-do list';
+    list.innerHTML='<div class="card"><p class="hnote" style="margin:0">The list couldn\'t load. Check your connection and reopen this tab.</p></div>';
+  });
 })();
 </script>
 </body>
