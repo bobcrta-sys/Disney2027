@@ -1,13 +1,14 @@
 {
   "_how_to_edit": "Change a task's status to todo, doing or done, then commit. The To-Do tab updates on its own. Keep confirmation numbers and payment amounts out of this file: the site is public to anyone with the link.",
-  "updated": "Dec 9, 2026",
+  "updated": "Dec 10, 2026",
   "groups": [
     {
       "name": "Flights & getting there",
       "tasks": [
         { "task": "Pickels: flights booked on Allegiant, Allentown → Orlando Sanford (Jan 27 – Feb 3)", "owner": "Pickels", "due": "", "status": "done" },
-        { "task": "Decide flights: Allegiant Allentown → Sanford, or United Newark → Orlando (MCO)", "owner": "Bob", "due": "Soon", "status": "todo" },
-        { "task": "Book the airport van: Mears from MCO or Away We Go from Sanford", "owner": "Bob", "due": "After flights", "status": "todo", "note": "The Pickels fly into Sanford. If we do too, share one van with them (and Kelly & Steve)" }
+        { "task": "Caritas and Kelly & Steve: flights booked on Allegiant, Allentown → Orlando Sanford (Jan 27 – Feb 3)", "owner": "Bob", "due": "", "status": "done" },
+        { "task": "Pick seats on Allegiant so the kids sit with a parent (or they're assigned at check-in)", "owner": "Bob", "due": "Before Jan 26", "status": "todo" },
+        { "task": "Book one shared Away We Go van from Sanford for all 10 of us", "owner": "Bob", "due": "Soon", "status": "todo", "note": "Room for 10 people, 10 checked bags and car seats" }
       ]
     },
     {
