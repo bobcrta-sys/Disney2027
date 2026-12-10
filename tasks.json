@@ -5,46 +5,153 @@
     {
       "name": "Flights & getting there",
       "tasks": [
-        { "task": "Pickels: flights booked on Allegiant, Allentown → Orlando Sanford (Jan 27 – Feb 3)", "owner": "Pickels", "due": "", "status": "done" },
-        { "task": "Caritas and Kelly & Steve: flights booked on Allegiant, Allentown → Orlando Sanford (Jan 27 – Feb 3)", "owner": "Bob", "due": "", "status": "done" },
-        { "task": "Pick seats on Allegiant so the kids sit with a parent (or they're assigned at check-in)", "owner": "Bob", "due": "Before Jan 26", "status": "todo" },
-        { "task": "Book one shared Away We Go van from Sanford for all 10 of us", "owner": "Bob", "due": "Soon", "status": "todo", "note": "Room for 10 people, 10 checked bags and car seats" }
+        {
+          "task": "Pickels: flights booked on Allegiant, Allentown → Orlando Sanford (Jan 27 – Feb 3)",
+          "owner": "Pickels",
+          "due": "",
+          "status": "done"
+        },
+        {
+          "task": "Caritas and Kelly & Steve: flights booked on Allegiant, Allentown → Orlando Sanford (Jan 27 – Feb 3)",
+          "owner": "Bob",
+          "due": "",
+          "status": "done"
+        },
+        {
+          "task": "Pick seats on Allegiant so the kids sit with a parent (or they're assigned at check-in)",
+          "owner": "Bob",
+          "due": "Before Jan 26",
+          "status": "todo"
+        },
+        {
+          "task": "Shared Away We Go van booked for all 10: Sanford → resort Jan 27, resort → Sanford Feb 3 (9:00 AM pickup)",
+          "owner": "Bob",
+          "due": "",
+          "status": "done",
+          "note": "2 car seats included; we install them"
+        },
+        {
+          "task": "Pay the Away We Go invoice",
+          "owner": "Bob",
+          "due": "Sun, Dec 13",
+          "status": "todo"
+        }
       ]
     },
     {
       "name": "Hotel & packages",
       "tasks": [
-        { "task": "Caribbean Beach room + ticket packages booked for both families", "owner": "Kalie (travel agent)", "due": "", "status": "done" },
-        { "task": "McGregors: 2 nights at Caribbean Beach with 2-day tickets", "owner": "McGregors", "due": "", "status": "done" },
-        { "task": "Send Bob the Pickels' confirmation number", "owner": "Pickels", "due": "Soon", "status": "todo" },
-        { "task": "Confirm final payment dates with Kalie", "owner": "Bob", "due": "Soon", "status": "todo" },
-        { "task": "Do online check-in in the My Disney Experience app", "owner": "Everyone", "due": "Before Jan 27", "status": "todo" }
+        {
+          "task": "Caribbean Beach room + ticket packages booked for both families",
+          "owner": "Kalie (travel agent)",
+          "due": "",
+          "status": "done"
+        },
+        {
+          "task": "McGregors: 2 nights at Caribbean Beach with 2-day tickets",
+          "owner": "McGregors",
+          "due": "",
+          "status": "done"
+        },
+        {
+          "task": "Send Bob the Pickels' confirmation number",
+          "owner": "Pickels",
+          "due": "Soon",
+          "status": "todo"
+        },
+        {
+          "task": "Confirm final payment dates with Kalie",
+          "owner": "Bob",
+          "due": "Soon",
+          "status": "todo"
+        },
+        {
+          "task": "Do online check-in in the My Disney Experience app",
+          "owner": "Everyone",
+          "due": "Before Jan 27",
+          "status": "todo"
+        }
       ]
     },
     {
       "name": "Park passes",
       "tasks": [
-        { "task": "Link everyone as friends in the app, with tickets and hotel showing", "owner": "Everyone", "due": "Tue, Jan 19", "status": "todo" },
-        { "task": "Save a card in the app for one-tap checkout", "owner": "Bob", "due": "Tue, Jan 19", "status": "todo" },
-        { "task": "Book Single Passes, then Multi Pass (see Booking Day)", "owner": "Bob", "due": "Wed, Jan 20 · 7 AM", "status": "todo" },
-        { "task": "Send our pass times to the friends joining Fri & Sat", "owner": "Bob", "due": "Before Fri, Jan 22", "status": "todo" }
+        {
+          "task": "Link everyone as friends in the app, with tickets and hotel showing",
+          "owner": "Everyone",
+          "due": "Tue, Jan 19",
+          "status": "todo"
+        },
+        {
+          "task": "Save a card in the app for one-tap checkout",
+          "owner": "Bob",
+          "due": "Tue, Jan 19",
+          "status": "todo"
+        },
+        {
+          "task": "Book Single Passes, then Multi Pass (see Booking Day)",
+          "owner": "Bob",
+          "due": "Wed, Jan 20 · 7 AM",
+          "status": "todo"
+        },
+        {
+          "task": "Send our pass times to the friends joining Fri & Sat",
+          "owner": "Bob",
+          "due": "Before Fri, Jan 22",
+          "status": "todo"
+        }
       ]
     },
     {
       "name": "Dining & extras",
       "tasks": [
-        { "task": "Sebastian's, Diamond Horseshoe, Topolino's and Oga's Cantina booked", "owner": "Bob", "due": "", "status": "done" },
-        { "task": "Move the 8:55 Topolino's table closer to 8:25", "owner": "Bob", "due": "Before Jan 29", "status": "doing" },
-        { "task": "Book Hoop-Dee-Doo, Sun, Jan 31, 4 PM show", "owner": "Bob", "due": "Soon", "status": "todo" },
-        { "task": "Book Magic Kingdom dinner, Tue, Feb 2 (before 8 PM fireworks)", "owner": "Bob", "due": "Soon", "status": "todo" },
-        { "task": "Book Bibbidi Bobbidi Boutique for a Magic Kingdom day", "owner": "Bob", "due": "Soon", "status": "todo" }
+        {
+          "task": "Sebastian's, Diamond Horseshoe, Topolino's and Oga's Cantina booked",
+          "owner": "Bob",
+          "due": "",
+          "status": "done"
+        },
+        {
+          "task": "Move the 8:55 Topolino's table closer to 8:25",
+          "owner": "Bob",
+          "due": "Before Jan 29",
+          "status": "doing"
+        },
+        {
+          "task": "Book Hoop-Dee-Doo, Sun, Jan 31, 4 PM show",
+          "owner": "Bob",
+          "due": "Soon",
+          "status": "todo"
+        },
+        {
+          "task": "Book Magic Kingdom dinner, Tue, Feb 2 (before 8 PM fireworks)",
+          "owner": "Bob",
+          "due": "Soon",
+          "status": "todo"
+        },
+        {
+          "task": "Book Bibbidi Bobbidi Boutique for a Magic Kingdom day",
+          "owner": "Bob",
+          "due": "Soon",
+          "status": "todo"
+        }
       ]
     },
     {
       "name": "Before we go",
       "tasks": [
-        { "task": "Order grocery delivery for Jan 27, or add a Publix stop to the van", "owner": "Bob", "due": "Week before", "status": "todo" },
-        { "task": "Check park hours in the app", "owner": "Everyone", "due": "Week before", "status": "todo" }
+        {
+          "task": "Order grocery delivery for Jan 27, or add a Publix stop to the van",
+          "owner": "Bob",
+          "due": "Week before",
+          "status": "todo"
+        },
+        {
+          "task": "Check park hours in the app",
+          "owner": "Everyone",
+          "due": "Week before",
+          "status": "todo"
+        }
       ]
     }
   ]
