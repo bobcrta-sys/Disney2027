@@ -66,4 +66,19 @@ DESCRIPTION:Oga's Cantina
 TRIGGER:-PT45M
 END:VALARM
 END:VEVENT
+BEGIN:VEVENT
+UID:beak-and-barrel-feb2@disney2027
+DTSTAMP:20261218T120000Z
+DTSTART:20270202T211500Z
+DTEND:20270202T220000Z
+SUMMARY:The Beak and Barrel
+LOCATION:The Beak and Barrel\, Adventureland\, Magic Kingdom
+DESCRIPTION:4:15 PM\, 8 guests (#356351612220). 45-minute limit\, mostly 
+ standing. Cancel at least 2 hours ahead to avoid the $10-per-person fee.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:The Beak and Barrel
+TRIGGER:-PT45M
+END:VALARM
+END:VEVENT
 END:VCALENDAR

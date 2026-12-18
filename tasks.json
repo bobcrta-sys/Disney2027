@@ -1,6 +1,6 @@
 {
   "_how_to_edit": "Change a task's status to todo, doing or done, then commit. The To-Do tab updates on its own. Keep confirmation numbers and payment amounts out of this file: the site is public to anyone with the link.",
-  "updated": "Dec 13, 2026",
+  "updated": "Dec 18, 2026",
   "groups": [
     {
       "name": "Flights & getting there",
@@ -106,7 +106,7 @@
       "name": "Dining & extras",
       "tasks": [
         {
-          "task": "Sebastian's, Diamond Horseshoe, Topolino's and Oga's Cantina booked",
+          "task": "Sebastian's, Diamond Horseshoe, Topolino's, Oga's Cantina and The Beak and Barrel booked",
           "owner": "Bob",
           "due": "",
           "status": "done"
@@ -124,10 +124,10 @@
           "status": "todo"
         },
         {
-          "task": "Book Magic Kingdom dinner, Tue, Feb 2 (before 8 PM fireworks)",
+          "task": "Book Magic Kingdom table, Tue, Feb 2: The Beak and Barrel, 4:15 PM",
           "owner": "Bob",
-          "due": "Soon",
-          "status": "todo"
+          "due": "",
+          "status": "done"
         },
         {
           "task": "Book Bibbidi Bobbidi Boutique for a Magic Kingdom day",
