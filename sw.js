@@ -1,7 +1,7 @@
 // Keeps the trip plan available with no signal in the parks.
 // Pages and the to-do list: try the network first, fall back to the saved copy.
 // Icons and other files: use the saved copy, refresh it in the background.
-var CACHE = 'disney2027-v3';
+var CACHE = 'disney2027-v4';
 var CORE = ['./', './index.html', './tasks.json', './manifest.webmanifest', './favicon.png', './apple-touch-icon.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (e) {
